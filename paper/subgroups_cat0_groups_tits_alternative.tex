@@ -1,0 +1,763 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\hypersetup{
+  pdftitle={Subgroups of CAT(0) groups and the Tits alternative},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Ftwo}{F_2}
+\newcommand{\Is}{\operatorname{Is}}
+\newcommand{\bd}{\partial}
+\newcommand{\tits}{\partial_T}
+\newcommand{\ang}{\angle_T}
+\newcommand{\dT}{d_T}
+\newcommand{\Ant}{\operatorname{Ant}}
+\newcommand{\Opp}{\operatorname{Opp}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title[Subgroups of CAT(0) groups and the Tits alternative]{Subgroups of CAT(0) groups and the Tits alternative}
+\author{Dave Goel}
+\subjclass[2020]{Primary 20F65, 20F67; Secondary 20E05, 51E24, 53C23, 60G50}
+\keywords{CAT(0) groups, Tits alternative, subgroups, flat rank, Tits boundary, spherical buildings, random walks, hitting measure}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25542041}{December 22, 2026, 20:01 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JMRKW.NVWBM}{mathpreprints.org/JMRKW.NVWBM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+It is an open problem whether every subgroup of a $\mathrm{CAT}(0)$ group is virtually abelian or contains a nonabelian free subgroup. We prove this for groups $\Gamma$ acting geometrically on a proper $\mathrm{CAT}(0)$ space $X$ in two general situations, with no assumption of geodesic completeness. First, the alternative holds for every subgroup of $\Gamma$ whenever $X$ has flat rank at most two, extending the geometric-action case of the theorem of Osajda and Przytycki on two-dimensional complexes to proper $\mathrm{CAT}(0)$ spaces of arbitrary dimension without polyhedral or piecewise smooth structure. Second, the alternative holds for every subgroup of $\Gamma$ in arbitrary flat rank whenever every irreducible non-Euclidean factor of a minimal $\Gamma$-invariant splitting of $X$ either has flat rank one or admits no rank-one isometry from a finite-index subgroup of $\Gamma$. The proofs analyze the hitting measure of a symmetric random walk on the subgroup in the Tits boundary of $X$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/JMRKW.NVWBM}{mathpreprints.org/JMRKW.NVWBM} and \href{https://github.com/david44hello/paper_subgroups-cat0-groups-tits-alternative/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-22, 20:01 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25542041}{doi:10.5281/zenodo.25542041} (latest \href{https://doi.org/10.5281/zenodo.25542040}{25542040}) \textperiodcentered{} \href{https://github.com/david44hello/paper_subgroups-cat0-groups-tits-alternative/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/JMRKW.NVWBM/mv1/}{mv1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\section{Introduction}
+
+A \emph{$\mathrm{CAT}(0)$ group} is a group that acts geometrically, that is, properly discontinuously and cocompactly by isometries, on a proper $\mathrm{CAT}(0)$ space. Every $\mathrm{CAT}(0)$ group is virtually abelian or contains the free group $\Ftwo$ of rank two \cite{WTA26}. It remains open whether the same alternative holds for all subgroups of an arbitrary $\mathrm{CAT}(0)$ group. For linear $\mathrm{CAT}(0)$ groups this follows from Tits' alternative \cite{Tit72} together with the Solvable Subgroup Theorem \cite[Theorem II.7.8]{BH99} (and \cite[Corollary 1.3]{Cap09} for infinitely generated subgroups). Outside the linear setting, the alternative for all subgroups was known for groups acting geometrically by cubical isometries on proper $\mathrm{CAT}(0)$ cube complexes \cite{SW05}, and for two-dimensional piecewise smooth $\mathrm{CAT}(0)$ simplicial complexes having finitely many isometry types of simplices in each ball under simplicial actions with bounded cell-stabilizer orders, proved by Osajda and Przytycki for finitely generated groups \cite[Theorem A]{OP22} and for arbitrary subgroups when the complex has globally finitely many isometry types of simplices \cite[Corollary B]{OP22}. In this paper we prove the Tits alternative for all subgroups in two broad settings without assuming geodesic completeness or a combinatorial structure.
+
+The \emph{flat rank} of a proper $\mathrm{CAT}(0)$ space is the largest dimension of an isometrically embedded Euclidean flat in it. Our first main theorem settles the strong Tits alternative whenever $X$ contains no $3$-flats.
+
+\begin{theorem}\label{thm:intro_rank_two}
+Let $\Gamma$ be a group acting properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ space $X$ of flat rank at most two. Then every subgroup of $\Gamma$ is virtually abelian or contains a nonabelian free subgroup.
+\end{theorem}
+
+For geodesically complete spaces without $3$-flats, the weak Tits alternative (for $\Gamma$ itself) was proved by Stadler \cite[Corollary C]{Sta22}. \Cref{thm:intro_rank_two} treats arbitrary subgroups, drops geodesic completeness, and covers proper $\mathrm{CAT}(0)$ spaces of arbitrary topological dimension without $3$-flats.
+
+Our second theorem imposes no bound on the flat rank. By \cite[Lemma 4.1]{WTA26} (building on \cite[Theorem 1.9]{CM09}, with $X'=\{c\}=\RR^0$ when $X$ is bounded \cite[Corollary II.2.8]{BH99}), there is a minimal nonempty closed convex $\Gamma$-invariant subset $X'\subset X$ that splits isometrically as $X'=\RR^m\times X_1\times\dots\times X_k$ into a Euclidean factor and irreducible unbounded non-Euclidean factors, and a finite-index subgroup $\Gamma_0\le\Gamma$ preserves this splitting and projects to cocompact subgroups $\Gamma_i\le\Is(X_i)$.
+
+\begin{theorem}\label{thm:intro_higher}
+Let $\Gamma$ be a group acting properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ space $X$, with minimal splitting $X'=\RR^m\times X_1\times\dots\times X_k$ and factor projections $\Gamma_i\le\Is(X_i)$. Suppose that each factor $X_i$ ($1\le i\le k$) either has flat rank one or satisfies that $\Gamma_i$ contains no rank-one isometry of $X_i$. Then every subgroup of $\Gamma$ is virtually abelian or contains a nonabelian free subgroup.
+\end{theorem}
+
+In particular, \cref{thm:intro_higher} covers all uniform lattices in products of locally finite trees or of proper cocompact Gromov hyperbolic $\mathrm{CAT}(0)$ spaces, higher-rank spaces without rank-one factor isometries, and mixed products of these with Euclidean factors. Note that \cref{thm:intro_rank_two} does not depend on any unrefereed preprint (in particular, it uses neither \cite{CLS26a,CLS26b} nor \cite{Sta22}, relying only on published results including \cite{KL20}); \cref{thm:intro_higher} uses the unrefereed preprints \cite{CLS26a,CLS26b} via \cite{WTA26} only to identify the Tits boundary of a factor without rank-one isometries as a spherical building. When $X$ is geodesically complete, the factors $X_i$ without rank-one isometries in \cref{thm:intro_higher} are irreducible higher-rank symmetric spaces or Euclidean buildings, by combining rank rigidity for non-discrete cocompact actions \cite[Theorem 1.4 and Lemma 4.3]{WTA26} (building on \cite{CLS26a,CLS26b}) with Leeb's classification \cite{Lee00}. Even in the geodesically complete case, \cref{thm:intro_higher} goes beyond direct consequences of \cite{Tit72} and \cite{OP22}: while irreducible locally finite Euclidean buildings of dimension at least three are Bruhat--Tits buildings and discrete simplicial actions with uniformly bounded cell stabilizers (in particular, subgroups of uniform lattices) on exotic two-dimensional Euclidean buildings are covered by \cite[Corollary B]{OP22}, the full isometry group of a Bruhat--Tits building over a positive-characteristic local field may contain continuous field automorphisms (so \cite{Tit72} does not apply directly without linearity or superrigidity input), and our proof applies even if a uniform lattice in a product projects indiscretely onto an exotic two-dimensional Euclidean building factor (with infinite cell stabilizers, outside the scope of \cite{OP22}). Without geodesic completeness, the factors need not be symmetric spaces or Euclidean buildings at all (for instance, see the rank-one examples in \cite[Section 1]{CM15}, and in general non-extendible geodesics or bounded decorations can occur).
+
+\subsection*{Method}
+Let $H\le\Gamma$ be finitely generated and not amenable. A symmetric generating random walk on $H$ with finite first moment has positive drift and converges almost surely to a random point of $\bd X$ with hitting law $\nu$ and compact support $S=\operatorname{supp}\nu$. Two independent limit points are almost surely antipodal. Using double ergodicity of the Poisson boundary and a constancy lemma for minimal closed invariant subsets $M\subset S$, we prove a missing-distance criterion: $H$ contains $\Ftwo$ unless every Tits angle in $[\pi-\theta_M,\theta_M]$ (and in $[0,\pi]$ for $S$) is realized on geodesics between generic antipodal limit points.
+
+When a factor $X_i$ has flat rank one or has a thick spherical building as Tits boundary, only finitely many angles occur between fixed building types; descending through iterated equators of opposite vertices by parallel-set stabilization yields \cref{thm:intro_higher}. In flat rank two, $\dim\tits X=1$, and if $H$ contains no $\Ftwo$ we show that $S$ is minimal with $\theta_S=\pi$, contains whole Tits geodesics of length $\pi$ between every antipodal pair, and contains the axis endpoints $g^\pm$ of every hyperbolic element $g\in H$. Combining this with the finiteness of branch points on a periodic flat half-plane produces a $2$-flat $F\subset P(c_g)$ whose boundary sphere $\sigma=\bd F$ lies entirely in $S$, and at every antipodal pair on $\sigma$ a sequence of embedded local geodesics off $\sigma$ of lengths converging to $\pi$. Doubling $X$ along $F$ (following the strategy of \cite{Sta22}) and applying Kleiner and Lang's theory of minimizing currents \cite{KL20} produces a sequence of flat half-planes branching off $2$-flats in $P(c_g)$ whose boundary directions approach $\{g^+,g^-\}$, contradicting the angle-independent separation estimate (\cref{lem:rt_separation}) via the non-accumulation lemma (\cref{lem:rt_no_accum}) and proving \cref{thm:intro_rank_two}.
+
+\subsection*{Conventions}
+We use the notation of \cite{WTA26}. In particular, $\bd X$ is the visual boundary with the cone topology, $\tits X$ is the same set with the Tits length metric $\dT\in[0,\infty]$, $\ang=\min\{\dT,\pi\}$ is the Tits angle, and $\Is(X)$ is the isometry group.
+
+\section{Spaces of flat rank at most two}\label{sec:rank_two}
+
+The \emph{flat rank} of a proper $\mathrm{CAT}(0)$ space $X$ is the largest dimension of a flat in $X$. If $X$ has a cocompact isometry group and flat rank $n\ge1$, then $\dim\tits X=n-1$ by \cite[Theorem C]{Kle99}. In this section we prove the Tits alternative for every subgroup of a $\mathrm{CAT}(0)$ group of flat rank at most two.
+
+\begin{theorem}\label{thm:rank_two}
+Let $\Gamma$ be a group acting properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ space $X$ of flat rank at most two. Then every subgroup $H\le\Gamma$ is virtually abelian or contains a nonabelian free subgroup.
+\end{theorem}
+
+\subsection{Preliminaries}\label{sub:rt_prelim}
+
+Throughout \cref{sub:rt_prelim,sub:rt_period,sub:rt_arcs,sub:rt_hyperbolic,sub:rt_proof}, $\Gamma$ and $X$ are as in \cref{thm:rank_two} with $X$ of flat rank two (so $\dim\tits X=1$), and $H\le\Gamma$ is finitely generated and not amenable. Let $\mu$ be a symmetric probability measure on $H$ whose support is finite and generates $H$, and let $w_n$ be the random walk with law $\mu$. Since $H$ is not amenable and $\Gamma$ acts geometrically, the walk has positive drift, so $w_no$ converges almost surely to a point of $\bd X$. Let $\nu$ be the law of the limit and $S=\operatorname{supp}\nu$. For antipodal points $u,u'\in\bd X$ put
+\[
+G(u,u')=\{q\in\bd X:\ang(u,q)+\ang(q,u')=\pi\}.
+\]
+If $\dT(u,u')=\pi$, this is the union of the Tits geodesics from $u$ to $u'$. For a closed $H$-invariant set $A\subset S$ let $R_A(u,u')=\{\ang(u,q):q\in A\cap G(u,u')\}$. We use the following facts from \cref{subsec:missing_dist}.
+\begin{enumerate}
+\item[(P1)] The measure $\nu\times\nu$ is ergodic under $H$, and almost every pair is antipodal. For all $u,u'\in S$ there are $h_n\in H$ with $h_no\to u$ and $h_n^{-1}o\to u'$.
+\item[(P2)] Let $M\subset S$ be a minimal nonempty closed $H$-invariant set. There is $\theta_M\in[\pi/2,\pi]$ such that for every $p\in M$ we have $\ang(p,\zeta)=\theta_M$ for $\nu$-almost every $\zeta$ (\cref{lem:constancy}).
+\item[(P3)] If $\theta_M>\pi/2$ and $H$ contains no nonabelian free subgroup, then $R_M(u,u')\supset[\pi-\theta_M,\theta_M]$ for $\nu\times\nu$-almost every $(u,u')$ (\cref{prop:missing_dist}).
+\end{enumerate}
+
+We begin with five preliminary lemmas.
+
+\begin{lemma}\label{lem:rt_full}
+If $H$ contains no nonabelian free subgroup, then $R_S(u,u')=[0,\pi]$ for $\nu\times\nu$-almost every pair $(u,u')$.
+\end{lemma}
+
+\begin{proof}
+By semicontinuity of the Tits angle, $R_S(u,u')$ is closed for antipodal pairs. It is $H$-invariant, so by ergodicity it is almost everywhere equal to a fixed closed set $R$, which is symmetric under $r\mapsto\pi-r$ because $\nu\times\nu$ is symmetric. It contains $0$ and $\pi$. Suppose that some $r$ is missing. We may assume $0<r\le\pi/2$. Choose four points $x_1,x_2,y_1,y_2\in S$ and $p_0\in S$ independently with law $\nu$. Almost surely any two of these five points are antipodal, and $r\notin R_S(x,y)$ for any two different points $x,y$ among the first four. For each of the four points $x$ put
+\[
+B(x)=\{q\in S:\ang(x,q)\le r\}\qquad\text{and}\qquad O(x)=\{q\in S:\ang(x,q)>\pi-r\}.
+\]
+The first set is compact, and the second is open in $S$. If $x\ne y$ are among the four points and $q\in B(x)$, then $\ang(y,q)\ge\pi-\ang(x,q)\ge\pi-r$, and equality would give $r\in R_S(x,y)$. So $B(x)\subset O(y)$. The four sets $B(x)$ are pairwise disjoint, because a common point of $B(x)$ and $B(y)$ would satisfy $r=\pi/2=\ang(x,q)=\ang(q,y)$. Moreover $p_0$ lies in all sets $O(x)$ and in none of the sets $B(x)$. Choose pairwise disjoint compact neighbourhoods $U(x)$ of $B(x)$ in $S$ with $p_0\notin U(x)$ and $U(x)\subset O(y)$ for all $y\ne x$. For $j=1,2$ choose $a_{j,n}\in H$ with $a_{j,n}o\to x_j$ and $a_{j,n}^{-1}o\to y_j$. Let $K\subset O(y_j)$ be compact. By \cref{lem:pi_conv} every limit $q'$ of points $a_{j,n}q_n$ with $q_n\in K$ and $n\to\infty$ satisfies $\ang(x_j,q')\le\pi-\ang(y_j,q)<r$, where $q\in K$ is a limit of the $q_n$. So $a_{j,n}K\subset U(x_j)$ for large $n$. In the same way $a_{j,n}^{-1}K\subset U(y_j)$ for large $n$ if $K\subset O(x_j)$ is compact. Hence for large $n$ the elements $a_{1,n}$ and $a_{2,n}$ satisfy the assumptions of the ping-pong lemma for the sets $U(x_1),U(y_1),U(x_2),U(y_2)$ and the point $p_0$, and they generate a nonabelian free group.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_fixed}
+If $H$ fixes a point of $\bd X$, then $H$ contains a nonabelian free subgroup.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:stabilize} a conjugate $H'$ of $H$ in $\Gamma$ preserves a parallel set $\RR\times W\subset X$ and its splitting, and acts on $W$ with positive drift. Let $\overline{H}\le\Is(W)$ be the image of $H'$ in $\Is(W)$. The space $W$ is proper, and $\tits(\RR\times W)$ is the suspension of $\tits W$ and has dimension at most one, so any two distinct points of $\tits W$ have angle $\pi$. We apply \cref{lem:constancy} and \cref{prop:missing_dist} to the action of $\overline{H}$ on $W$. The constancy angle of a minimal set is at least $\pi/2$, hence equal to $\pi$, and no angle in $(0,\pi)$ occurs. So $\overline{H}$ contains a nonabelian free subgroup, which lifts to $H'$ and hence to $H$.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_tripod}
+Every geodesic triangle in $\tits X$ of perimeter less than $2\pi$ is a tripod. In particular, if two nondegenerate geodesics start at $p\in\tits X$ with no common initial segment and their lengths have sum less than $\pi$, then their union is a geodesic.
+\end{lemma}
+
+\begin{proof}
+Let $a,b,c\in\tits X$ satisfy $\dT(a,b)+\dT(b,c)+\dT(c,a)<2\pi$. Then each side has length less than $\pi$, and every $z\in[b,c]$ satisfies
+\[
+\dT(a,z)\le\tfrac12\bigl(\dT(a,b)+\dT(b,z)+\dT(a,c)+\dT(c,z)\bigr)<\pi .
+\]
+Suppose that the triangle is not a tripod. Let $u$ be the last common point of $[a,b]$ and $[a,c]$, let $v$ be the point of $[u,b]\cap[b,c]$ closest to $u$, and let $w$ be the point of $[u,c]\cap[b,c]$ closest to $u$. By uniqueness of geodesics of length less than $\pi$, the points $u,v,w$ are distinct and the subsegments $[u,v]\subset[a,b]$, $[v,w]\subset[b,c]$, and $[w,u]\subset[a,c]$ form a simple closed curve $C$. Since $\dT(a,z)<\pi$ for all $z\in C$ and geodesics of length less than $\pi$ in a $\mathrm{CAT}(1)$ space depend continuously on their endpoints \cite[Proposition II.1.4]{BH99}, the union $K=\bigcup_{z\in C}[a,z]$ is compact and contractible. By \cite[Theorem C]{Kle99} every compact subset of $\tits X$ has topological dimension at most one, so $\dim K\le1$. Hence the identity map $C\to C\cong S^1$ extends to a continuous retraction $K\to C$, contradicting the contractibility of $K$.
+
+For the second statement, if $[p,x]$ and $[p,y]$ have no common initial segment and $\dT(p,x)+\dT(p,y)<\pi$, then the triangle on $p,x,y$ has perimeter at most $2(\dT(p,x)+\dT(p,y))<2\pi$, hence is a tripod whose center must be $p$. Therefore $[x,p]\cup[p,y]$ is the geodesic from $x$ to $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_half_pi}
+If $\theta_M=\pi/2$ for some minimal set $M\subset S$, then $H$ contains a nonabelian free subgroup.
+\end{lemma}
+
+\begin{proof}
+Let $m\in M$. The set of all $p\in S$ with $\ang(p,m)\le\pi/2$ is closed and has full measure, so it is $S$. In particular the Tits diameter $D$ of $M$ is at most $\pi/2$. Let $m_k,m_k'\in M$ with $D_k=\dT(m_k,m_k')\to D$, and let $e_k$ be the midpoint of the geodesic between them. For $x\in M$ the triangle with vertices $x,m_k,m_k'$ has perimeter at most $3\pi/2<2\pi$, so it is a tripod by \cref{lem:rt_tripod}, and it follows that $\dT(x,e_k)\le D-D_k/2$. Applying this to $x=m_l$ and $x=m_l'$ and looking at the tripod with vertices $e_k,m_l,m_l'$ (whose perimeter is also at most $3\pi/2<2\pi$), we obtain
+\[
+\dT(e_k,e_l)+\tfrac12D_l=\max\{\dT(e_k,m_l),\dT(e_k,m_l')\}\le D-\tfrac12D_k .
+\]
+So $(e_k)$ is a Cauchy sequence, and its limit in the complete space $\tits X$ does not depend on the choice of the points $m_k,m_k'$. Hence the limit is fixed by $H$, and \cref{lem:rt_fixed} applies.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_star}
+Suppose that $H$ contains no nonabelian free subgroup. Let $u,u'\in S$ be antipodal. Then for every $r\in[0,\pi]$ there is $q\in S$ with $\ang(u,q)=r$ and $\ang(q,u')=\pi-r$.
+\end{lemma}
+
+\begin{proof}
+Fix $r$. The set of pairs $(p,p')\in S\times S$ for which there is $q\in S$ with $\ang(p,q)\le r$ and $\ang(q,p')\le\pi-r$ is closed, because $S$ is compact and the Tits angle is lower semicontinuous. By \cref{lem:rt_full} it has full measure, so it is $S\times S$. For an antipodal pair both inequalities are equalities.
+\end{proof}
+
+\subsection{Half-planes with one period}\label{sub:rt_period}
+
+There is a constant $\Lambda$ such that any two parallel flat planes in $X$ have distance at most $\Lambda$. Otherwise there would be flat strips $\RR^2\times[-i,i]$ for all $i$, and by cocompactness a limit would be a flat of dimension three.
+
+\begin{lemma}\label{lem:rt_separation}
+Let $F$ be a flat plane in $X$, let $V$ and $W$ be two non-parallel directions of lines in $F$, and let $x$ and $y$ be points with $d(x,F)=d(y,F)=\Lambda+2$. If $x$ lies on a line parallel to $V$ and $y$ on a line parallel to $W$, then $d(x,y)\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $P_W=\RR\times Z$ be the parallel set of the lines in $F$ with direction $W$. It contains $y$ and $F$. Let $\ell$ be the line through $x$ parallel to $V$. The convex function $d(\cdot,P_W)$ is bounded on $\ell$, hence constant, and the projection of $\ell$ to $P_W$ is a line $\ell'$ parallel to $V$. Since $V$ and $W$ are not parallel, the projection of $\ell'$ to $Z$ is a line of $Z$, up to parametrization, and it is parallel to the projection of $F$. So the translates of $\ell'$ in the direction of the factor $\RR$ form a flat plane parallel to $F$. It contains the projection $x'$ of $x$ to $P_W$. Hence $d(x',F)\le\Lambda$ and $d(x,P_W)=d(x,x')\ge d(x,F)-d(x',F)\ge2$. In particular $d(x,y)\ge2$. (For a related angle-independent separation estimate in higher dimensions, see \cite[Section 10.3]{CLS26a}.)
+\end{proof}
+
+Let $F$ be a flat half-plane in $X$. A point $p\in\bd F$ that is not an end of the boundary line of $F$ is called a \emph{branch point} of $\bd F$ if there is a unit-speed geodesic $\alpha:[0,\varepsilon]\to\tits X$, $\varepsilon>0$, with $\alpha(0)=p$ and $\alpha(r)\notin\bd F$ for $r>0$. It is called \emph{regular} if it has a neighbourhood in $\tits X$ that is contained in $\bd F$.
+
+\begin{proposition}\label{prop:rt_period}
+Let $F\subset X$ be a flat half-plane, and let $a$ be an isometry of $X$ that preserves $F$ and acts on it as a nontrivial translation. Then $\bd F$ has only finitely many branch points, and all other points of $\bd F$, except possibly the two ends of the boundary line, are regular.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be the boundary line of $F$, let $\tau>0$ be the translation length of $a$, and put $A=\Lambda+2$. Let $p_0,\dots,p_N$ be distinct branch points with unit-speed geodesics $\alpha_i:[0,\varepsilon]\to\tits X$ defined on a common interval $[0,\varepsilon]$ with $\varepsilon\in(0,\pi]$ (taking the minimum of their lengths and $\pi$), and let $\theta_i\in(0,\pi)$ be the angle between $p_i$ and $c(+\infty)$. We bound $N$.
+
+\emph{Exit points.} Fix $o\in c$. Let $\rho_{i,r}$ be the ray from $o$ to $\alpha_i(r)$ and $\sigma_i$ the ray from $o$ to $p_i$, which lies in $F$. Put $g_{i,r}(t)=d(\rho_{i,r}(t),F)$. This function is convex and vanishes at $0$. It is unbounded, since otherwise $\alpha_i(r)\in\bd F$. So it is strictly increasing where it is positive, and there is a unique $t_i(r)$ with $g_{i,r}(t_i(r))=A$. Since $\alpha_i$ is continuous for the cone topology, $t_i$ is continuous in $r\in(0,\varepsilon]$. Moreover
+\begin{equation}\label{eq:rt_slope}
+g_{i,r}(t)\le d(\rho_{i,r}(t),\sigma_i(t))\le rt .
+\end{equation}
+By convexity all slopes of $g_{i,r}$ are at most $r$. By \eqref{eq:rt_slope} we have $t_i(r)\ge A/r$. Let $h_i(r)$ be the distance from $c$ of the projection of $\rho_{i,r}(t_i(r))$ to $F$. It is continuous in $r$, and \eqref{eq:rt_slope} gives $h_i(r)\ge t_i(r)(\sin\theta_i-r)-A$. Hence $h_i(r)\to\infty$ as $r\to0$, and $h_i$ takes all sufficiently large values.
+
+\emph{One place.} For large $h$ choose $r_i=r_i(h)$ with $h_i(r_i)=h$. Then $r_i\to0$ as $h\to\infty$, because $h_i$ is bounded on $[\delta,\varepsilon]$ for every $\delta>0$. Identify $F$ with $\RR\times[0,\infty)$ such that $c$ corresponds to $\RR\times\{0\}$. After applying a power $a^{k_i}$ to the ray $\rho_{i,r_i}$, its exit point $x_i$ projects to a point of $[0,\tau)\times\{h\}$, and the ray through $x_i$ points to $a^{k_i}\alpha_i(r_i)$. Because $a$ fixes $\bd F$ pointwise, we still have $\ang(p_i,a^{k_i}\alpha_i(r_i))=r_i$, and the numbers $\theta_i$ and the distances to $F$ do not change.
+
+\emph{Limit.} Move the point $(0,h)$ of $F$ into a fixed compact set by isometries of $X$, and let $h\to\infty$. After passing to a subsequence, the half-planes converge to a flat plane $F'$, and the points $x_i$ converge to points $x_i'$ with $d(x_i',F')=A$. The rays through $x_i$, parametrized such that $x_i$ corresponds to time $0$, converge to lines $\ell_i$, since $t_i(r_i)\to\infty$. The distance from $F$ along them differs from $A$ by at most $r_i|s|$ at time $s$. So $\ell_i$ has constant distance $A$ from $F'$ and is parallel to a line of $F'$. The ray from $x_i$ to $p_i$ stays at distance at most $A$ from a ray in $F$ with direction $\theta_i$. Since the endpoints $p_i$ and $a^{k_i}\alpha_i(r_i)$ have Tits angle $r_i$, the rays from $x_i$ to $p_i$ and to $a^{k_i}\alpha_i(r_i)$ have distance at most $r_i s$ at time $s\ge0$. As $r_i\to0$, they have the same limit ray, so $\ell_i$ is parallel to the lines of $F'$ that make the angle $\theta_i$ with the limit of the direction of $c$.
+
+\emph{Packing.} The directions of $\ell_0,\dots,\ell_N$ in $F'$ are pairwise different, because $\theta_i\in(0,\pi)$. By \cref{lem:rt_separation} we have $d(x_i',x_j')\ge2$ for $i\ne j$. All $x_i'$ lie in one ball of radius $\tau+A$. By properness and cocompactness, $N$ is bounded by a constant that depends only on $X$ and $\tau$.
+
+\emph{Regular points.} Let $p\in\bd F$ be neither regular nor an end of $c$. There are $q_k\in\bd X\setminus\bd F$ with $\dT(p,q_k)\to0$. Let $p_k$ be the last point of $\bd F$ on the geodesic from $p$ to $q_k$. Then $p_k\to p$, so for large $k$ it is not an end of $c$, and it is a branch point. As there are only finitely many branch points, $p=p_k$ for large $k$.
+\end{proof}
+
+\subsection{Geodesics in the limit set and minimality of \texorpdfstring{$S$}{S}}\label{sub:rt_arcs}
+
+\begin{proposition}\label{prop:rt_arcs}
+Suppose that $H$ contains no nonabelian free subgroup. Let $M\subset S$ be minimal, and put $\theta=\theta_M$. Then $\theta>\pi/2$, and for every antipodal pair $p,\zeta\in S$ there is a geodesic $\gamma:[0,\pi]\to\tits X$ from $p$ to $\zeta$ with $\gamma([0,\pi])\subset S$ and $\gamma([\pi-\theta,\theta])\subset M$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:rt_half_pi} $\theta>\pi/2$. Fix $o\in X$.
+
+\emph{Step 1.} For $k\in\NN$ let $A_k$ be the set of all $(u,u')\in S\times S$ that are the ends of a line meeting the closed ball $\bar B(o,k)$. \emph{This set is closed and has no interior points in $S\times S$.} It is closed because $X$ is proper. Suppose that it contains $U\times U'$, where $U,U'\subset S$ are nonempty and open in $S$. Let $u\in U$ and $u'\in U'$. These points are antipodal. By \cref{lem:rt_star} there are $q_r\in S$ with $\ang(u,q_r)=r$ and $\ang(q_r,u')=\pi-r$. As $r\to0$ we have $q_r\to u$, so $q_r\in U$ for small $r>0$. Then $(q_r,u')\in A_k$, so $q_r$ and $u'$ are antipodal, a contradiction.
+
+\emph{Step 2.} By Step 1 every neighbourhood of $(p,\zeta)$ in $S\times S$ contains a nonempty open set that is disjoint from $A_k$. It has positive measure for $\nu\times\nu$. So there are antipodal pairs $(u_k,u_k')\to(p,\zeta)$ outside $A_k$ with $R_S(u_k,u_k')=[0,\pi]$ and $R_M(u_k,u_k')\supset[\pi-\theta,\theta]$, by \cref{lem:rt_full} and (P3).
+
+\emph{Step 3. For each $k$, either \textup{(a)} there is a point $w_k\in\bd X$ with $\ang(w_k,q)\le\pi/2$ for all $q\in G(u_k,u_k')$, or \textup{(b)} there is a point $z_k\in X$ with $d(o,z_k)>k$ such that the Busemann function $b_q$ of $q$ normalized at $o$ is nonpositive on the segment from $o$ to $z_k$ for all $q\in G(u_k,u_k')$.}
+
+Suppose first that $u_k$ and $u_k'$ are the ends of a line. Let $P_k$ be the parallel set of this line and $z_k$ the projection of $o$ to $P_k$. Since $(u_k,u'_k)\notin A_k$, we have $d(o,z_k)>k$. By \cite[Lemma 2.8]{CM15} $G(u_k,u_k')\subset\bd P_k$. For $q\in G(u_k,u_k')$ the ray $\rho$ from $z_k$ to $q$ lies in $P_k$. The projection to $P_k$ does not increase distances, so $d(o,\rho(t))\ge d(z_k,\rho(t))=t$ and $b_q(z_k)=\lim_t(d(z_k,\rho(t))-d(o,\rho(t)))\le0$. Now $b_q(o)=0$ and $b_q$ is convex, giving \textup{(b)}.
+
+Suppose now that $u_k$ and $u_k'$ are not the ends of a line. Then $f=b_{u_k}+b_{u_k'}$ does not attain its infimum. Indeed, let $z$ be a minimum point. Along the ray from $z$ to $u_k$ the first summand decreases with slope $-1$, so the second, which is $1$-Lipschitz, increases with slope $1$. It follows that the two rays from $z$ to $u_k$ and to $u_k'$ form a line. So the sublevel sets $C_s=\{f\le s\}$, $s>\inf f$, are closed and convex with empty intersection. Let $q\in G(u_k,u_k')$ and $r=\ang(u_k,q)$. Along a ray to $q$ the asymptotic slopes of $b_{u_k}$ and $b_{u_k'}$ are $-\cos r$ and $\cos r$. So $f$ is convex with asymptotic slope $0$ along this ray, hence nonincreasing, and a ray to $q$ that starts in $C_s$ stays in $C_s$. As in the line case above, $b_q$ is nonpositive on the segment from $o$ to its projection to $C_s$. By properness these projections leave every compact set as $s\to\inf f$. Let $w_k$ be one of their limit points in $\bd X$. Then $b_q\le0$ on the ray from $o$ to $w_k$. Since the asymptotic slope of $b_q$ along this ray is $-\cos\ang(w_k,q)$, we get $\ang(w_k,q)\le\pi/2$, giving \textup{(a)}.
+
+\emph{Step 4.} After passing to a subsequence we are always in the same case, and $w_k\to w$ in case \textup{(a)} or $z_k\to w$ in case \textup{(b)} for some $w\in\bd X$. \emph{If $q_k\in G(u_k,u'_k)$ converges to $q$, then $\ang(w,q)\le\pi/2$.} In case \textup{(a)} this holds by semicontinuity. In case \textup{(b)}, since normalized Busemann functions satisfy $0\le d(x,r_\xi(t))-t-b_\xi(x)\le d(o,x)^2/(2t)$ for every ray $r_\xi$ from $o$, the functions $b_{q_k}$ converge locally uniformly to $b_q$; combined with local convergence of $[o,z_k]$ to the ray from $o$ to $w$, this gives $b_q\le0$ on the ray from $o$ to $w$, and we conclude as before. For $q_k=u_k$ and $q_k=u_k'$ we obtain $\ang(w,p)\le\pi/2$ and $\ang(w,\zeta)\le\pi/2$. Since $p$ and $\zeta$ are antipodal, $w$ is the midpoint of a geodesic $\gamma$ of length $\pi$ from $p$ to $\zeta$. Let $r\in(0,\pi)$ and choose $q_k\in S\cap G(u_k,u_k')$ with $\ang(u_k,q_k)=r$, and $q_k\in M$ if $r\in[\pi-\theta,\theta]$. After passing to a subsequence $q_k\to q\in S$. By semicontinuity $\ang(p,q)\le r$ and $\ang(q,\zeta)\le\pi-r$, so both are equalities.
+
+\emph{Step 5. If $r\ne\pi/2$, then $q=\gamma(r)$.} Suppose not. Let $\gamma'$ be the geodesic from $p$ to $\zeta$ through $q$. Since geodesics of length less than $\pi$ are determined by their ends, $\gamma$ and $\gamma'$ meet only in $p$ and $\zeta$. If $r<\pi/2$, then by \cref{lem:rt_tripod} the path from $w$ along $\gamma$ to $p$ and then along $\gamma'$ to $q$ is a geodesic of length $\pi/2+r<\pi$. So $\ang(w,q)>\pi/2$, a contradiction. If $r>\pi/2$, we use in the same way the path through $\zeta$, which has length $\pi/2+\pi-r$.
+
+So $\gamma(r)\in S$ for all $r\in(0,\pi)\setminus\{\pi/2\}$, and $\gamma(r)\in M$ if in addition $r\in[\pi-\theta,\theta]$. Since $S$ and $M$ are closed and $\theta>\pi/2$, the proposition follows.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_two}
+Suppose that $H$ contains no nonabelian free subgroup. Let $M\subset S$ be minimal, and let $J\subset\tits X$ be an open subset that is isometric to an open interval of length less than $\pi/2$. Then $J$ contains at most two points of $M$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta=\theta_M$, and suppose that $p_1,p_2,p_3\in M\cap J$ are distinct. By (P2) there is $\zeta\in S$ with $\ang(\zeta,p_i)=\theta$ for $i=1,2,3$. If $\theta=\pi$, then $\dT(\zeta,p_i)=\pi$ by \cref{prop:rt_arcs}. So $\dT(\zeta,p_i)=\theta$ in all cases. Since $\theta>\pi/2$, we have $\zeta\notin J$. Parametrize $J$ by $t\in(0,\lambda)$. A path from $\zeta$ to a point of $J$ enters $J$ through one of its two ends. So on $J$ the function $\dT(\zeta,\cdot)$ has the form $\min\{e+t,e'+\lambda-t\}$ with $e,e'\in[0,\infty]$. It takes every finite value at most twice, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:rt_finite}
+Suppose that $H$ contains no nonabelian free subgroup. Let $M\subset S$ be minimal, and let $F$ be a flat half-plane that is preserved by an isometry of $X$ acting on it as a nontrivial translation. Then $M\cap\bd F$ is finite.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:rt_period} the arc $\bd F$ is the union of a finite set and of finitely many open intervals of regular points. We may subdivide the intervals such that their lengths are less than $\pi/2$. Each of them is open in $\tits X$ and contains at most two points of $M$ by \cref{lem:rt_two}.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_constant}
+Let $\gamma:[a,b]\to\tits X$, $a<b$, be a geodesic and $z\in\bd X$. If $\ang(z,\gamma(t))<\pi$ for all $t$, then $\ang(z,\gamma(t))$ is not constant in $t$.
+\end{lemma}
+
+\begin{proof}
+Suppose that it is constant with value $\alpha<\pi$. Then $\alpha>0$. Let $m=\gamma(t_0)$ be the midpoint of $\gamma$ and $\sigma$ the geodesic from $m$ to $z$. If $\sigma$ has a common initial segment with one of the two halves of $\gamma$, then $\ang(z,\cdot)$ decreases along this segment. Otherwise, by \cref{lem:rt_tripod}, for small $s>0$ the union of $\sigma$ and $\gamma|_{[t_0,t_0+s]}$ is a geodesic of length $\alpha+s<\pi$, and $\ang(z,\gamma(t_0+s))=\alpha+s$. Both cases contradict the assumption.
+\end{proof}
+
+\begin{proposition}\label{prop:rt_minimal}
+Suppose that $H$ contains no nonabelian free subgroup. Then $S$ is minimal under $H$ and $\theta_S=\pi$; that is, for every $p\in S$, we have $\ang(p,\zeta)=\pi$ for $\nu$-almost every $\zeta\in S$.
+\end{proposition}
+
+\begin{proof}
+Let $M\subset S$ be a minimal nonempty closed $H$-invariant subset, and put $\theta=\theta_M$. By \cref{prop:rt_arcs} and (P1), we have $\theta>\pi/2$ and there is a geodesic $\gamma:[0,\pi]\to\tits X$ with $\gamma([\pi-\theta,\theta])\subset M$. Since $\pi-\theta<\theta$, the restriction $\gamma|_{[\pi-\theta,\theta]}$ is a nondegenerate geodesic segment in $M$.
+
+Let $D\subset[\pi-\theta,\theta]$ be a countable dense subset. By (P2) there exists $\zeta\in S$ with $\ang(\zeta,\gamma(t))=\theta$ for all $t\in D$. Since $\ang(\zeta,\cdot)=\min\{\dT(\zeta,\cdot),\pi\}$ is $1$-Lipschitz for $\dT$ and $\gamma$ is a $\dT$-geodesic, the map $t\mapsto\ang(\zeta,\gamma(t))$ is continuous on $[\pi-\theta,\theta]$ and therefore constantly equal to $\theta$. By \cref{lem:rt_constant}, this forces $\theta=\pi$.
+
+Now for every antipodal pair $(p,\zeta)\in S\times S$, \cref{prop:rt_arcs} yields a geodesic $\gamma:[0,\pi]\to\tits X$ from $p$ to $\zeta$ with $\gamma([0,\pi])\subset M$; in particular $p\in M$. By (P1) we obtain $\nu(M)=1$. Since $M$ is closed and $S=\operatorname{supp}\nu$, it follows that $M=S$ and $\theta_S=\pi$.
+\end{proof}
+
+\subsection{Hyperbolic elements and flat spheres in \texorpdfstring{$S$}{S}}\label{sub:rt_hyperbolic}
+
+\begin{lemma}\label{lem:rt_exists}
+The group $H$ contains hyperbolic elements.
+\end{lemma}
+
+\begin{proof}
+All elements of $\Gamma$ are semisimple, and by \cite[Corollary II.2.8]{BH99} the orders of its elements of finite order are bounded by some $k_0$. An element of infinite order is therefore hyperbolic. By (R2) of \cref{subsec:missing_dist}, the pairs $(w_n^{-1}o,w_no)$ converge in law to $\nu\times\nu$. If $x_k\to\xi$ and $x_k'\to\xi'$ in $X\cup\bd X$, then the lower limit of the comparison angles at $o$ between $x_k$ and $x_k'$ is at least $\ang(\xi,\xi')$. With (P1) it follows that for every $\varepsilon>0$ there are $n$ and a value $g$ of $w_n$ with $d=d(o,go)\ge1/\varepsilon$ and $d(o,g^2o)=d(g^{-1}o,go)\ge2(1-\varepsilon)d$. Suppose that such elements have finite order for all $\varepsilon=1/j$, $j\in\NN$. We may assume that the order is always the same $k\le k_0$. Consider the ultralimit of the spaces $(X,o)$ with metrics rescaled by $1/d$. It is a $\mathrm{CAT}(0)$ space, and the points $g^io$ converge to points $x_i$, $i\in\ZZ$, with $d(x_i,x_{i+1})=1$, $d(x_i,x_{i+2})=2$ and $x_{i+k}=x_i$. The first two properties show that the segments between consecutive points form a local geodesic, hence a line. This contradicts the third property.
+\end{proof}
+
+Let $g\in H$ be hyperbolic with axis $c$ and ends $g^{\pm}=c(\pm\infty)$, and let $P(c)=\RR\times Y_g$ be the parallel set of $c$, on which $g$ acts as the product of a translation of $\RR$ and an elliptic isometry $\bar g$ of $Y_g$. Then $\tits P(c)$ is the spherical suspension of $\tits Y_g$ with poles $g^{\pm}$. Since $X$ has flat rank two, $\tits Y_g$ is discrete: any two distinct points have angle $\pi$. For $y\in\bd Y_g$ let $I_y$ be the geodesic of length $\pi$ from $g^+$ to $g^-$ in the direction $y$; it is the ideal boundary of the flat half-plane $F_y$ spanned by $c$ and $y$. The closure of the group generated by $\bar g$ in $\Is(Y_g)$ is compact. So there are $n_i\to\infty$ such that $\bar g^{n_i}\to\mathrm{id}_{Y_g}$, and we may assume that $g^{n_i}$ and $g^{-n_i}$ converge pointwise, along a subnet, to maps $T_+$ and $T_-$ of $\bd X$ into itself.
+
+\begin{lemma}\label{lem:rt_operators}
+The maps $T_\pm$ are $1$-Lipschitz for the Tits angle, preserve every closed $H$-invariant subset of $\bd X$, take values in $\bd P(c)$, and fix $\bd P(c)$ pointwise. For all $p\in\bd X$,
+\[
+\ang(g^-,T_+p)=\ang(g^-,p)\qquad\text{and}\qquad\ang(g^+,T_-p)=\ang(g^+,p).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $X\cup\bd X$ is metrizable, for any finite subset of $\bd X$ we may extract a sequence from the subnet along which $g^{n_k}$ converges on those points and at $o$, so lower semicontinuity of $\ang$ and \cref{lem:pi_conv} apply pointwise. The first two properties hold for all pointwise limits of elements of $H$, by semicontinuity of the Tits angle. The choice of $n_i$ shows that $T_\pm$ fix $\bd P(c)$ pointwise. We have $g^{-n}o\to g^-$ and $g^no\to g^+$. By \cref{lem:pi_conv}, $\ang(g^-,p)+\ang(g^+,T_+p)\le\pi$. Since $g$ fixes $g^-$, semicontinuity gives $\ang(g^-,T_+p)\le\ang(g^-,p)$. The two angles at $T_+p$ have sum at least $\pi$, so both inequalities are equalities, and $T_+p\in G(g^+,g^-)=\bd P(c)$ by \cite[Lemma 2.8]{CM15}. The proof for $T_-$ is the same.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_ends_in_S}
+Suppose that $H$ contains no nonabelian free subgroup. Then for every hyperbolic element $g\in H$, both axis endpoints $g^+$ and $g^-$ lie in $S$.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be an axis of $g$ and $K=S\cap\bd P(c)$. By \cref{lem:rt_operators}, $T_+(S)\subset K$, so $K$ is nonempty and compact in the cone topology. On $\bd P(c)=G(g^+,g^-)$ we have $\ang(g^+,q)+\ang(g^-,q)=\pi$; since both summands are lower semicontinuous in the cone topology, $\ang(g^-,\cdot)$ is continuous on $\bd P(c)$. Let $\alpha_0=\max_{q\in K}\ang(g^-,q)=\ang(g^-,q_0)$ for some $q_0\in K\subset S$. For every $p\in S$, \cref{lem:rt_operators} yields $T_+p\in K$ and $\ang(g^-,p)=\ang(g^-,T_+p)\le\alpha_0$.
+
+Suppose for contradiction that $\alpha_0<\pi$. We have $\alpha_0>0$, since otherwise $S=\{g^-\}$, contradicting (P1). Let $\sigma_0:[0,\alpha_0]\to\tits X$ be the unique geodesic from $q_0$ to $g^-$. By \cref{prop:rt_minimal}, the set $A=\{\zeta\in S:\ang(q_0,\zeta)=\pi\}$ has $\nu(A)=1$. For each $\zeta\in A$, \cref{prop:rt_arcs} gives a geodesic $\gamma_\zeta:[0,\pi]\to\tits X$ from $q_0$ to $\zeta$ with $\gamma_\zeta([0,\pi])\subset S$. We claim that $\gamma_\zeta$ shares a nondegenerate initial segment with $\sigma_0$. Otherwise, for $t>0$ small enough that $\alpha_0+t<\pi$, \cref{lem:rt_tripod} implies that $\sigma_0\cup\gamma_\zeta([0,t])$ is a geodesic of length $\alpha_0+t<\pi$ from $g^-$ to $\gamma_\zeta(t)$, so $\ang(g^-,\gamma_\zeta(t))=\alpha_0+t>\alpha_0$, contradicting $\gamma_\zeta(t)\in S$.
+
+Set $x_n=\sigma_0(1/n)$ for $n\in\NN$ with $1/n<\alpha_0$, and let $I=\{n\in\NN:1/n<\alpha_0\text{ and }x_n\in S\}$. For each $\zeta\in A$ there is $n\in I$ such that $\gamma_\zeta(1/n)=x_n$, and hence $\ang(x_n,\zeta)\le\dT(x_n,\zeta)=\pi-1/n$. Thus $A\subset\bigcup_{n\in I}E_n$, where $E_n=\{\zeta\in S:\ang(x_n,\zeta)\le\pi-1/n\}$ is closed in $S$ by lower semicontinuity of $\ang$. Since $\nu(A)=1$, there exists $n\in I$ with $\nu(E_n)>0$. Because $x_n\in S$, this contradicts \cref{prop:rt_minimal}.
+
+Therefore $\alpha_0=\pi$. Since $q_0\in\bd P(c)=G(g^+,g^-)$ and $\ang(g^-,q_0)=\pi$, we have $\ang(g^+,q_0)=0$ and hence $g^+=q_0\in S$. Applying the same argument to $g^{-1}$ gives $g^-\in S$.
+\end{proof}
+
+\begin{proposition}\label{prop:rt_sphere_in_S}
+Suppose that $H$ contains no nonabelian free subgroup, and let $g\in H$ be hyperbolic with axis $c$. Then there exist $a>0$, distinct points $y,z\in\bd Y_g$, and a flat plane $F\subset P(c)$ with $c\subset N_a(F)$ such that $\sigma=\bd F=I_y\cup I_z$ is a round $1$-sphere contained in $S$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:rt_ends_in_S}, $g^+,g^-\in S$. By \cref{prop:rt_minimal} and \cref{prop:rt_arcs}, there is a geodesic $\gamma:[0,\pi]\to\tits X$ from $g^+$ to $g^-$ with $\gamma([0,\pi])\subset S$. Since $\gamma([0,\pi])\subset G(g^+,g^-)=\bd P(c)$ and $\tits Y_g$ is discrete, we have $\gamma([0,\pi])=I_y$ for some $y\in\bd Y_g$.
+
+If $\bar gy=y$, then $g$ preserves the flat half-plane $F_y$ spanned by $c$ and $y$, so \cref{cor:rt_finite} (with $M=S$) implies that $S\cap I_y$ is finite, contradicting $I_y\subset S$. Hence $z=\bar gy\ne y$ in $\bd Y_g$, and $H$-invariance of $S$ gives $I_z=g(I_y)\subset S$. Put $\sigma=I_y\cup I_z\subset S$.
+
+Fix $o_Y\in Y_g$ with $c=\RR\times\{o_Y\}$, and let $r_y,r_z:[0,\infty)\to Y_g$ be the geodesic rays in $Y_g$ from $o_Y$ to $y$ and $z$. We claim that the segments $[r_y(t),r_z(t)]$ stay at bounded distance from $o_Y$ as $t\to\infty$. Suppose not, and let $m_t$ be the projection of $o_Y$ to $[r_y(t),r_z(t)]$. Passing to a subsequence with $d(o_Y,m_t)\to\infty$, let $w\in\bd Y_g$ be a cone-topology limit of $m_t$. Since $\angle_{m_t}(o_Y,r_y(t))\ge\pi/2$, comparison gives $\widetilde{\angle}_{o_Y}(m_t,r_y(t))\le\pi/2$, and monotonicity of comparison angles yields $\ang(w,y)\le\pi/2$. In the same way $\ang(w,z)\le\pi/2$. Because any two distinct points of $\tits Y_g$ have Tits angle $\pi$, this forces $w=y=z$, a contradiction.
+
+By properness of $Y_g$, a subsequence of the segments $[r_y(t_j),r_z(t_j)]$ (parametrized so that $m_{t_j}$ corresponds to $0$) converges locally uniformly to a geodesic line $\ell\subset Y_g$. By convexity of the distance between $[m_{t_j},r_y(t_j)]$ and $[o_Y,r_y(t_j)]$, every point of $[m_{t_j},r_y(t_j)]$ stays within distance $d(o_Y,m_{t_j})$ of $r_y([0,\infty))$, and similarly on the $z$-side; hence $\bd\ell=\{y,z\}$. Then $F=\RR\times\ell\subset\RR\times Y_g=P(c)$ is a flat plane with $\bd F=I_y\cup I_z=\sigma$, and $c\subset N_a(F)$ for $a=d_{Y_g}(o_Y,\ell)+1$.
+\end{proof}
+
+\subsection{Accumulating local geodesics and proof of \texorpdfstring{\cref{thm:rank_two}}{Theorem 2.1}}\label{sub:rt_proof}
+
+\begin{lemma}\label{lem:rt_local_geod}
+Suppose that $H$ contains no nonabelian free subgroup, and let $\sigma\subset S$ be the round $1$-sphere from \cref{prop:rt_sphere_in_S}. For every antipodal pair $\xi^+,\xi^-\in\sigma$, there exists a sequence of embedded local geodesics $\alpha_l^+\subset\tits X$ with $\alpha_l^+\cap\sigma=\partial\alpha_l^+=\{\xi^+,y_l\}$ such that $\dT(y_l,\xi^-)\to0$ and $\operatorname{length}(\alpha_l^+)\to\pi$ as $l\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $D\subset\sigma$ be a countable Tits-dense subset. By \cref{prop:rt_minimal}, there exists $\zeta\in S$ with $\ang(\zeta,p)=\pi$ for all $p\in D$. Since $\ang(\zeta,\cdot)$ is $1$-Lipschitz for $\dT$, we have $\ang(\zeta,p)=\pi$ for all $p\in\sigma$. Applying \cref{prop:rt_arcs} to the antipodal pair $(\xi^+,\zeta)\in S\times S$ gives a geodesic $\gamma:[0,\pi]\to\tits X$ from $\xi^+$ to $\zeta$ with $\gamma([0,\pi])\subset S$. For every $t\in(0,\pi]$, we have $\ang(\zeta,\gamma(t))\le\dT(\zeta,\gamma(t))=\pi-t<\pi$, so $\gamma((0,\pi])\cap\sigma=\emptyset$.
+
+Choose $\delta_l\to0^+$ with $0<\delta_l<\pi/4$ and put $x_l=\gamma(\delta_l)\in S\setminus\sigma$. Join $x_l$ to $\xi^-\in S$ by a geodesic $\eta_l:[0,L_l]\to\tits X$ of length $L_l\le\pi$: if $\ang(x_l,\xi^-)<\pi$, let $\eta_l$ be the unique geodesic from $x_l$ to $\xi^-$; if $\ang(x_l,\xi^-)=\pi$, apply \cref{prop:rt_arcs} to the antipodal pair $(x_l,\xi^-)\in S\times S$ to obtain a geodesic of length $L_l=\pi$.
+
+Since $x_l\notin\sigma$ and $\xi^-\in\sigma$, we have $t_1=\inf\{t\in[0,L_l]:\eta_l(t)\in\sigma\}>0$; set $y_l=\eta_l(t_1)\in\sigma$. Because $\dT(x_l,\xi^+)+\dT(\xi^+,\xi^-)=\delta_l+\pi>\pi\ge L_l$, the geodesic $\eta_l$ does not pass through $\xi^+$. The compact intersection $\gamma([0,\delta_l])\cap\eta_l([0,t_1])$ contains $x_l$; let $z_l=\eta_l(t_0)$ be its point minimizing $s_0=\dT(\xi^+,z_l)$ along $\gamma([0,\delta_l])$. Since $\xi^+\notin\eta_l([0,t_1])$ and $\gamma((0,\delta_l])\cap\sigma=\emptyset$, we have $z_l\notin\{\xi^+,y_l\}$. Define
+\[
+\alpha_l^+=\gamma([0,s_0])\cup\eta_l([t_0,t_1]).
+\]
+The two geodesic segments $\gamma([0,s_0])$ and $\eta_l([t_0,t_1])$ meet only at $z_l$, so $\alpha_l^+$ is embedded and satisfies $\alpha_l^+\cap\sigma=\{\xi^+,y_l\}=\partial\alpha_l^+$. Since they share no initial segment at $z_l$, \cref{lem:rt_tripod} implies that $\alpha_l^+$ is a local geodesic in $\tits X$.
+
+We have $\operatorname{length}(\alpha_l^+)\ge\pi$: if $\operatorname{length}(\alpha_l^+)<\pi$, then $\alpha_l^+$ would be the unique geodesic in the $\mathrm{CAT}(1)$ space $\tits X$ between $\xi^+$ and $y_l$ \cite[Proposition II.1.4]{BH99}, which would force $\alpha_l^+\subset\sigma$, contradicting $\alpha_l^+\cap\sigma=\{\xi^+,y_l\}$. On the other hand,
+\[
+\operatorname{length}(\alpha_l^+)=s_0+(t_1-t_0)\le\delta_l+t_1=\delta_l+L_l-(L_l-t_1)\le\delta_l+\pi-\dT(y_l,\xi^-).
+\]
+Hence $\dT(y_l,\xi^-)\le\delta_l\to0$ and $\pi\le\operatorname{length}(\alpha_l^+)\le\pi+\delta_l\to\pi$.
+\end{proof}
+
+We now turn the sequences of \cref{lem:rt_local_geod} into flat half-planes branching off $2$-flats in $P(c)$ and show that their boundary directions cannot accumulate on $\{g^+,g^-\}$. The overall doubling-and-half-plane strategy follows Stadler \cite{Sta22}. We give a direct, self-contained proof relying only on Kleiner and Lang's theory of minimizing currents in spaces of asymptotic rank two \cite{KL20} and our \cref{lem:rt_separation}; in particular, this avoids the symmetry and relative-minimizer constructions of \cite[Lemmas A.8 and A.11]{Sta22} as well as \cite[Lemmas 4.1--4.3]{Sta22}, and keeps \cref{thm:rank_two} independent of unrefereed preprints.
+
+\begin{proposition}\label{prop:rt_half_plane}
+Let $X$ be a proper $\mathrm{CAT}(0)$ space of flat rank two with a cocompact isometry group, let $g\in\Is(X)$ be a hyperbolic isometry with axis $c$, and let $F\subset P(c)$ be a flat plane with $c\subset N_a(F)$ and $\sigma=\bd F$. Let $\xi^+,\xi^-\in\sigma\setminus\{g^+,g^-\}$ be antipodes in $\sigma$. Suppose there is a sequence of embedded local geodesics $\alpha_l^+\subset\tits X$ with $\alpha_l^+\cap\sigma=\partial\alpha_l^+=\{\xi_l^+,\xi_l^-\}$ such that $\xi_l^\pm\to\xi^\pm$ in $\dT$ and $L_l=\operatorname{length}(\alpha_l^+)\to\pi$ as $l\to\infty$. Then there exist a flat plane $\tilde F\subset P(c)$ with $c\subset N_a(\tilde F)$ and a flat half-plane $\tilde H\subset X$ with boundary line $\tilde h\subset\tilde F$ such that $\bd\tilde H\cap\bd\tilde F=\bd\tilde h$ and $\dT(\bd\tilde h,\{g^+,g^-\})=\dT(\{\xi^+,\xi^-\},\{g^+,g^-\})$.
+\end{proposition}
+
+\begin{proof}
+Passing to a tail of the sequence, we may assume that $L_l\le2\pi$ and that $\{g^+,g^-\}$ separates $\xi_l^+$ from $\xi_l^-$ in $\sigma$ for every $l$ (since $\xi^\pm\notin\{g^+,g^-\}$ are antipodal in $\sigma$ and $\xi_l^\pm\to\xi^\pm$). Form the double $\hat X=X^-\cup_F X^+$ of $X$ along the closed convex flat $F$, with reflection $\iota$ interchanging $X^\pm$ and fixing $F$ pointwise. By Reshetnyak's gluing theorem \cite[Theorem II.11.3]{BH99}, $\hat X$ is a proper $\mathrm{CAT}(0)$ space, hence satisfies the Euclidean cone inequality $(\mathrm{CI}_2)$ and has a convex bicombing.
+
+We claim that $\hat X$ has asymptotic rank $\operatorname{asrk}(\hat X)=2$ in the sense of \cite[Definition 4.2]{KL20}. Because $X$ is proper and cocompact of flat rank two, every asymptotic cone of $X$ has compact topological dimension at most two by \cite[Theorem C]{Kle99} (cf.\ \cite[Section 4]{KL20}). For any asymptotic cone $\hat X_\omega$ of $\hat X$, if the rescaled distance from the basepoints to $F$ tends to infinity then $\hat X_\omega$ is isometric to an asymptotic cone of $X$; otherwise, shifting the basepoints into $F$ at bounded rescaled distance exhibits $\hat X_\omega$ as the union of two closed copies of asymptotic cones of $X$. By the finite closed sum theorem for covering dimension, every compact subset of $\hat X_\omega$ has topological dimension at most two, so no $3$-dimensional normed ball embeds isometrically in $\hat X_\omega$. By \cite[Remark 4.3]{KL20} we obtain $\operatorname{asrk}(\hat X)\le2$, and $F\subset\hat X$ gives equality.
+
+For each $l$, orient $\alpha_l^+$ from $\xi_l^+$ to $\xi_l^-$ and form the integral $1$-cycle $R_l=\alpha_l^+-\iota_\#\alpha_l^+\in\mathbf{Z}_{1,c}(\tits\hat X)$ of mass $2L_l$. Let $\Sigma_l\in\mathbf{Z}_{2,\mathrm{loc}}(C_T\hat X)$ be the conical $2$-cycle over $R_l$, and for any $p\in\hat X$ set $Q_{l,p}=\operatorname{can}_{p\#}\Sigma_l\in\mathbf{Z}_{2,\mathrm{loc}}^\infty(\hat X)$, where $\operatorname{can}_p:C_T\hat X\to\hat X$ is the canonical $1$-Lipschitz cone map \cite[Section 9]{KL20}. For $p\in F$, write $\mathbb{H}=\{(r\cos\phi,r\sin\phi):r\ge0,\,0\le\phi\le\pi\}\subset\RR^2$, define $\Psi_{l,p}:\mathbb{H}\to X^+$ by $\Psi_{l,p}(r\cos\phi,r\sin\phi)=(p\alpha_l^+(\frac{L_l}{\pi}\phi))(r)$, and set $Q_{l,p}^+=\Psi_{l,p\#}[\![\mathbb{H}]\!]\in\mathbf{I}_{2,\mathrm{loc}}(X^+)$, the parametrized cone over $\alpha_l^+$ based at $p$. Then $\Psi_{l,p}$ is $\max\{1,L_l/\pi\}$-Lipschitz, preserves radial distances from $0$ to $p$, and since $\iota(p)=p$ we have $Q_{l,p}=Q_{l,p}^+-\iota_\#Q_{l,p}^+$ (note that cancellation can occur on $F$, so $Q_{l,p}^+$ is defined as this parametrized cone rather than by restricting $Q_{l,p}$ to $X^+$). Since $\operatorname{can}_p$ is $1$-Lipschitz and preserves radial distances from $p$, we have $\Theta_{p,r}(Q_{l,p})\le L_l\le2\pi$ for every $p\in\hat X$ and every $r>0$. By \cite[Theorems 9.4 and 9.5]{KL20}, for each $l$ there exists an area-minimizing local cycle $S_l\in\mathbf{Z}_{2,\mathrm{loc}}^\infty(\hat X)$ with $\partial_T S_l=R_l$, limit set $\Lambda(S_l)=\operatorname{spt}(R_l)$, and $F_\infty(S_l-Q_{l,p})=0$ for every $p\in\hat X$.
+
+\emph{Step 1: Crossing a line parallel to $c$.} Let $g_0=\pi_F(c)\subset F$, which is a line parallel to $c$ with $d(c,g_0)<a$, and fix $o\in g_0$. We claim that $\operatorname{spt}(S_l)\cap g_0\ne\emptyset$ for every $l$. Fix $l$ and suppress the index ($S=S_l$, $R=R_l$, $Q=Q_{l,o}$). Let $u:F\to\RR$ be a signed Euclidean distance coordinate perpendicular to $g_0$ with $u^{-1}(0)=g_0$, and define $\Phi:\hat X\to\RR^2$ by $\Phi(x)=(u(\pi_Fx),D(x))$, where $D(x)=d(x,F)$ on $X^+$ and $D(x)=-d(x,F)$ on $X^-$. Because every path between $X^+$ and $X^-$ meets $F$, the function $D$ is $1$-Lipschitz, so $\Phi$ is $\sqrt{2}$-Lipschitz, $\Phi^{-1}(0)=g_0$, and $d(x,g_0)\le|u(\pi_Fx)|+|D(x)|\le\sqrt{2}\,|\Phi(x)|$. Put $C_o(R)=\{(o\xi)(t):\xi\in\operatorname{spt}(R),\,t\ge0\}$, which contains $\operatorname{spt}(Q)$ as well as the entire image of the parametrized cone $\Psi_{l,o}(\mathbb{H})\cup\iota(\Psi_{l,o}(\mathbb{H}))$. Since $\Lambda(S)=\operatorname{spt}(R)$ is compact in the Tits (hence cone) topology and disjoint from $\bd g_0=\{g^+,g^-\}$, there exist $b>0$ and $r_0<\infty$ such that $|\Phi(x)|\ge b\,d(o,x)$ for all $x\in(\operatorname{spt}(S)\cup C_o(R))\setminus B_{r_0}(o)$ (otherwise a sequence $x_j$ escaping to infinity with $d(x_j,g_0)/d(o,x_j)\to0$ would accumulate in $\bd g_0\cap\operatorname{spt}(R)=\emptyset$).
+
+Suppose for contradiction that $\operatorname{spt}(S)\cap g_0=\emptyset$. For large $r>r_0$, $F_\infty(S-Q)=0$ yields $V_r\in\mathbf{I}_{3,c}(\hat X)$ with $\operatorname{spt}(S-Q-\partial V_r)\cap B_{2r}(o)=\emptyset$ and $\mathbf{M}(V_r)=o(r^3)$. By the coarea inequality \cite[Section 2.6]{KL20}, there is $s\in(r,2r)$ such that $V_r\llcorner B_s(o)\in\mathbf{I}_{3,c}(\hat X)$, $S\llcorner B_s(o)$ and $Q\llcorner B_s(o)$ are integral, and the slice $T_s=\partial(V_r\llcorner B_s(o))-(\partial V_r)\llcorner B_s(o)\in\mathbf{I}_{2,c}(\hat X)$ satisfies $\mathbf{M}(T_s)=o(r^2)$. Since $(\partial V_r)\llcorner B_s(o)=(S-Q)\llcorner B_s(o)$ and $\mathbf{I}_{3,c}(\RR^2)=\{0\}$, pushing $\partial(V_r\llcorner B_s(o))=(S-Q)\llcorner B_s(o)+T_s$ forward by $\Phi$ gives
+\[
+\mathbf{M}\bigl(\Phi_\#(S\llcorner B_s(o))-\Phi_\#(Q\llcorner B_s(o))\bigr)=\mathbf{M}(\Phi_\#T_s)\le2\,\mathbf{M}(T_s)=o(r^2).
+\]
+On the other hand, both boundaries $\partial\Phi_\#(S\llcorner B_s(o))$ and $\partial\Phi_\#(Q\llcorner B_s(o))$ are supported outside $B_{bs}(0)\supset B_{br}(0)$, so by the constancy theorem for integral $2$-currents in $\RR^2$, both currents have constant integer multiplicity on $B_{br}(0)$. Since $\operatorname{spt}(S)\cap g_0=\emptyset$ and $\Phi^{-1}(0)=g_0$, the compact support $\Phi(\operatorname{spt}(S)\cap\overline{B_s(o)})$ misses $0$, so $\Phi_\#(S\llcorner B_s(o))$ has multiplicity $0$ on $B_{br}(0)$. For $Q=Q_{l,o}$, the reflection $\iota$ corresponds under $\Phi$ to reflection across the horizontal axis, so the boundary $\partial\Phi_\#(Q\llcorner B_s(o))$ is the closed curve obtained by traversing the $\Phi$-image of $\theta\mapsto(o\alpha_l^+(\theta))(s)$ in the closed upper half-plane from one horizontal half-axis to the opposite horizontal half-axis (because $\{g^+,g^-\}$ separates $\xi_l^+$ and $\xi_l^-$ in $\sigma$, so the rays $o\xi_l^\pm$ lie on opposite sides of $g_0$ in $F$), followed by its reflection across the horizontal axis in the closed lower half-plane, staying outside $B_{br}(0)$. This loop has winding number $\pm1$ around $0$, so $\Phi_\#(Q\llcorner B_s(o))$ has multiplicity $\pm1$ on $B_{br}(0)$. Thus $\mathbf{M}(\Phi_\#(S\llcorner B_s(o))-\Phi_\#(Q\llcorner B_s(o)))\ge\pi b^2r^2$, contradicting $o(r^2)$. Hence there exists $p_l\in\operatorname{spt}(S_l)\cap g_0$ for every $l$.
+
+\emph{Step 2: Uniform lower bound on filling density.} Because each $S_l\in\mathbf{Z}_{2,\mathrm{loc}}(\hat X)$ is area-minimizing and $p_l\in\operatorname{spt}(S_l)$, \cite[Lemma 3.4]{KL20} (with $Y=\emptyset$, $Q=1$, $a=0$) provides a constant $c_0>0$, independent of $l$ and $r$, such that $F_{p_l,r}^{\hat X}(S_l)\ge c_0$ for all $r>0$. Applying \cite[Proposition 4.5]{KL20} in $\hat X$ with $n=2$, $C=2\pi$, $a=0$, $\varepsilon=c_0/2$, $S=Q_{l,p_l}$, and minimizing $S'=S_l$ yields a threshold $a'>0$ depending only on $\hat X$ and $c_0$ (independent of $l$ and $p_l$) such that $F_{p_l,r}^{\hat X}(Q_{l,p_l}-S_l)<c_0/2$ for all $r>a'$. By the triangle inequality, $F_{p_l,r}^{\hat X}(Q_{l,p_l})>c_0/2$ for all $r>a'$ and all $l$.
+
+Let $F_l^+,F_l^-\subset F$ be the two closed Euclidean sectors in $F$ with vertex $p_l$ bounded by the rays $p_l\xi_l^+$ and $p_l\xi_l^-$, each oriented so that $\partial F_l^\pm=\partial Q_{l,p_l}^+$, and put $A_l^\pm=F_l^\pm-Q_{l,p_l}^+\in\mathbf{Z}_{2,\mathrm{loc}}(X^+)$. Since $\iota$ fixes $F$ pointwise (in particular fixes $F_l^\pm$ and $p_l$), we have $A_l^\pm-\iota_\#A_l^\pm=-Q_{l,p_l}$. By $\iota$-invariance and subadditivity of $F_{p_l,r}^{\hat X}$, and because every filling in $X^+$ is a filling in $\hat X$,
+\begin{equation}\label{eq:rt_fill_lb}
+F_{p_l,r}^{X}(A_l^\pm)\ge F_{p_l,r}^{\hat X}(A_l^\pm)\ge\tfrac12 F_{p_l,r}^{\hat X}(Q_{l,p_l})>\tfrac{c_0}{4}
+\qquad\text{for all }r>a'\text{ and all }l.
+\end{equation}
+
+\emph{Step 3: Pointed limit and homotopy contradiction.} Since $g_0$ is parallel to $c$, choose powers $\gamma_l=g^{m_l}$ so that $\gamma_l(p_l)$ stays in a fixed compact set. Passing to a subsequence, $\gamma_l(p_l)\to p_\infty$, $\gamma_l(F)\to\tilde F$ (a flat plane in $P(c)$ with $c\subset N_a(\tilde F)$, since $g$ preserves $c$ and $P(c)$), and the $\max\{1,L_l/\pi\}$-Lipschitz maps $\gamma_l\circ\Psi_{l,p_l}:\mathbb{H}\to X$ converge locally uniformly to a $1$-Lipschitz map $\Psi_\infty:\mathbb{H}\to X$ preserving radial distances from $0$ to $p_\infty$. On $\partial\mathbb{H}$, $\gamma_l\circ\Psi_{l,p_l}$ sends the two boundary rays to the rays from $\gamma_l(p_l)$ to $\gamma_l(\xi_l^\pm)$ in $\gamma_l(F)$, whose angle at $\gamma_l(p_l)$ is $\dT(\xi_l^+,\xi_l^-)\to\pi$; hence $\Psi_\infty|_{\partial\mathbb{H}}$ maps $\partial\mathbb{H}$ isometrically onto a line $\tilde h\subset\tilde F$ through $p_\infty$ with ideal endpoints $\tilde\xi^\pm=\lim_l\gamma_l(\xi_l^\pm)\in\bd\tilde F$. Since $g$ fixes $g^\pm$ and $\xi_l^\pm\to\xi^\pm$, lower semicontinuity gives $\ang(g^+,\tilde\xi^+)\le\ang(g^+,\xi^+)$ and $\ang(g^-,\tilde\xi^+)\le\ang(g^-,\xi^+)$; both pairs sum to $\pi$, so both are equalities and $\dT(\bd\tilde h,\{g^+,g^-\})=\dT(\{\xi^+,\xi^-\},\{g^+,g^-\})$.
+
+For $0\le\phi\le\pi$ let $\rho_\phi(r)=\Psi_\infty(r\cos\phi,r\sin\phi)$. Because $\Psi_\infty$ is $1$-Lipschitz, we have $\ang(\rho_{\phi_1}(\infty),\rho_{\phi_2}(\infty))\le\phi_2-\phi_1$ whenever $0\le\phi_1<\phi_2\le\pi$, whereas $\angle_{p_\infty}(\rho_0,\rho_\pi)=\pi$. By the triangle inequality,
+\[
+\angle_{p_\infty}(\rho_{\phi_1},\rho_{\phi_2})=\ang(\rho_{\phi_1}(\infty),\rho_{\phi_2}(\infty))=\phi_2-\phi_1
+\]
+for all $0\le\phi_1<\phi_2\le\pi$. By the flat sector theorem \cite[Proposition II.9.9]{BH99}, $\Psi_\infty:\mathbb{H}\to X$ is an isometric embedding, so $\tilde H=\Psi_\infty(\mathbb{H})$ is a flat half-plane with boundary line $\tilde h\subset\tilde F$.
+
+It remains to verify that $\bd\tilde H\cap\bd\tilde F=\bd\tilde h$. Suppose to the contrary that $\bd\tilde H$ contains a point $q\in\bd\tilde F\setminus\bd\tilde h$. By uniqueness of geodesics of length less than $\pi$ from $q$ to $\tilde\xi^+$ and $\tilde\xi^-$, $\bd\tilde H$ coincides with $\bd\tilde F^+$ for one of the two half-planes $\tilde F^\pm$ of $\tilde F$ bounded by $\tilde h$. Because each point of a flat half-plane lies on the unique ray from its boundary line to a point of its ideal boundary, we have $\tilde H=\tilde F^+$, and $\Psi_\infty:\mathbb{H}\to\tilde F^+$ is an isometry. For each $l$, let $F_l^+\subset F$ be the sector whose translates $\gamma_l(F_l^+)$ converge to $\tilde F^+$, with opening angle $\beta_l\in(0,2\pi)$ tending to $\pi$. Parametrize $F_l^+$ from $\mathbb{H}$ by the radial map $\Phi_l^+:\mathbb{H}\to F_l^+$ mapping the rays $\phi=0$ and $\phi=\pi$ to $p_l\xi_l^+$ and $p_l\xi_l^-$ and scaling the polar angle linearly by $\beta_l/\pi\to1$; then $\Phi_l^+$ is $\max\{1,\beta_l/\pi\}$-Lipschitz, agrees with $\Psi_{l,p_l}$ on $\partial\mathbb{H}$, preserves radial distances from $0$ to $p_l$, and satisfies $\Phi_{l\#}^+[\![\mathbb{H}]\!]=F_l^+$. Both $\gamma_l\circ\Phi_l^+$ and $\gamma_l\circ\Psi_{l,p_l}$ converge locally uniformly on $\mathbb{H}$ to the same isometry $\Psi_\infty:\mathbb{H}\to\tilde F^+$ (as an isometry $\mathbb{H}\to\tilde F^+$ is determined by its restriction to $\partial\mathbb{H}$).
+
+Fix $R>a'$ and set $D=\mathbb{H}\cap\overline{B_{2R}(0)}$. Then $\eta_l=\sup_{z\in D}d(\gamma_l\Psi_{l,p_l}(z),\gamma_l\Phi_l^+(z))\to0$ as $l\to\infty$. Let $H_l:[0,1]\times D\to X$ be the $\mathrm{CAT}(0)$ constant-speed geodesic homotopy from $\gamma_l\circ\Psi_{l,p_l}$ to $\gamma_l\circ\Phi_l^+$. For large $l$, both endpoint maps are $2$-Lipschitz, so by $\mathrm{CAT}(0)$ convexity $H_l(t,\cdot)$ is $2$-Lipschitz for every $t\in[0,1]$, while $H_l(\cdot,z)$ is a geodesic of length at most $\eta_l$. Putting $W_l=H_{l\#}([\![0,1]\!]\times[\![ D]\!])\in\mathbf{I}_{3,c}(X)$, \cite[Section 2.7]{KL20} gives
+\[
+\partial W_l=(\gamma_l\circ\Phi_l^+)_\#[\![ D]\!]-(\gamma_l\circ\Psi_{l,p_l})_\#[\![ D]\!]-H_{l\#}([\![0,1]\!]\times\partial[\![ D]\!])
+\]
+and $\mathbf{M}(W_l)\le3\cdot2^2\eta_l\mathbf{M}([\![ D]\!])=24\pi\eta_l R^2\to0$. Because both $\gamma_l\circ\Phi_l^+$ and $\gamma_l\circ\Psi_{l,p_l}$ preserve radial distances from $\gamma_l(p_l)$, points outside $D$ map outside $B_{2R}(\gamma_l(p_l))$. On $\partial\mathbb{H}\cap\overline{B_{2R}(0)}$ the two maps coincide so $H_l$ is constant in $t$ and contributes zero; on $\mathbb{H}\cap\partial B_{2R}(0)$ both endpoints lie on $\partial B_{2R}(\gamma_l(p_l))$ at distance at most $\eta_l$, so the geodesic homotopy stays outside $B_{2R-\eta_l}(\gamma_l(p_l))\supset B_R(\gamma_l(p_l))$ once $\eta_l<R$. Hence $\operatorname{spt}(\gamma_{l\#}A_l^+-\partial W_l)\cap B_R(\gamma_l(p_l))=\emptyset$, giving $F_{p_l,R}^X(A_l^+)=F_{\gamma_l(p_l),R}^X(\gamma_{l\#}A_l^+)\le\mathbf{M}(W_l)/R^3\to0$, which contradicts \eqref{eq:rt_fill_lb}.
+\end{proof}
+
+\begin{lemma}\label{lem:rt_no_accum}
+Let $X$ be a proper $\mathrm{CAT}(0)$ space of flat rank two with a cocompact isometry group, and let $g\in\Is(X)$ be a hyperbolic isometry with axis $c$. Suppose that there exist $a>0$, flat planes $\tilde F_k\subset P(c)$ with $c\subset N_a(\tilde F_k)$, and flat half-planes $\tilde H_k\subset X$ with boundary lines $\tilde h_k\subset\tilde F_k$ such that $\bd\tilde H_k\cap\bd\tilde F_k=\bd\tilde h_k$ and $\bd\tilde h_k\ne\{g^+,g^-\}$ for every $k$. Then $\dT(\bd\tilde h_k,\{g^+,g^-\})$ cannot converge to $0$ as $k\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\dT(\bd\tilde h_k,\{g^+,g^-\})\to0$. For each $k$, choose a ray $\rho_k$ in $\tilde H_k$ orthogonal to $\tilde h_k$. Since $\bd\tilde H_k\cap\bd\tilde F_k=\bd\tilde h_k$, the convex function $t\mapsto d(\rho_k(t),\tilde F_k)$ vanishes at $0$ and is unbounded, so there is $t_k>0$ with $d(\rho_k(t_k),\tilde F_k)=\Lambda+2$. Let $\ell_k\subset\tilde H_k$ be the line through $\rho_k(t_k)$ parallel to $\tilde h_k$. Because $\ell_k$ is parallel to $\tilde h_k\subset\tilde F_k$, the convex function $d(\cdot,\tilde F_k)$ is constant on $\ell_k$, equal to $\Lambda+2$, and its projection $\ell_k'=\pi_{\tilde F_k}(\ell_k)$ is a line in $\tilde F_k$ parallel to $\tilde h_k$.
+
+Since $c\subset N_a(\tilde F_k)$ and $\tilde F_k\subset P(c)$, the projection $c_k=\pi_{\tilde F_k}(c)$ is a line in $\tilde F_k$ parallel to $c$ with $d(c,c_k)\le a$. Because $\bd\tilde h_k\ne\{g^+,g^-\}$, the lines $\ell_k'$ and $c_k$ in $\tilde F_k$ are not parallel and intersect at a point $y_k\in\ell_k'\cap c_k$. Let $x_k\in\ell_k$ be the point projecting to $y_k$, so $d(x_k,y_k)=d(x_k,\tilde F_k)=\Lambda+2$. Applying the proof of \cref{lem:rt_separation} to the flat plane $\tilde F_k$, the line $\ell_k$, and the parallel set $P(c)$ of the direction of $c_k$ gives $d(x_k,P(c))\ge2$.
+
+Choose powers $g^{n_k}$ so that $g^{n_k}(y_k)$ stays in a fixed compact set; then $g^{n_k}(x_k)$ also stays in a fixed compact set. Passing to a subsequence, $g^{n_k}(\ell_k)$ converges locally uniformly to a geodesic line $\ell_\infty$ through $x_\infty=\lim_k g^{n_k}(x_k)$. Since $g$ preserves $P(c)$, we have $d(x_\infty,P(c))\ge2$. On the other hand, since $g$ fixes $g^\pm$ and $\dT(\bd\ell_k,\{g^+,g^-\})=\dT(\bd\tilde h_k,\{g^+,g^-\})\to0$, lower semicontinuity of $\ang$ gives $\bd\ell_\infty=\{g^+,g^-\}$, so $\ell_\infty$ is parallel to $c$ and hence $\ell_\infty\subset P(c)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rank_two}]
+If $X$ has flat rank zero, then $X$ is bounded, so $\Gamma$ is finite and every subgroup is virtually abelian. Suppose now that $X$ has flat rank one or two, and suppose for contradiction that a subgroup $H\le\Gamma$ is not virtually abelian and contains no nonabelian free subgroup. By \cite[Corollary B]{AB98} (see also \cite[Corollary 1.3]{Cap09}), amenable subgroups of $\Gamma$ are virtually abelian, so $H$ is not amenable. Replacing $H$ by a finitely generated nonamenable subgroup, we may assume $H$ is finitely generated and not amenable.
+
+If $X$ has flat rank one, then $\dim\tits X=0$ by \cite[Theorem C]{Kle99}, so any two distinct points of $\tits X$ have Tits angle $\pi$; then \cref{lem:constancy} gives $\theta_M=\pi$ and \cref{prop:missing_dist} yields $\Ftwo\le H$ (since no angle in $(0,\pi)$ occurs), a contradiction. Assume now that $X$ has flat rank two, so $\dim\tits X=1$, and we are in the setting of \cref{sub:rt_prelim,sub:rt_period,sub:rt_arcs,sub:rt_hyperbolic}.
+
+By \cref{lem:rt_exists} there is a hyperbolic element $g\in H$ with axis $c$. By \cref{prop:rt_sphere_in_S} there exist $a>0$, distinct points $y,z\in\bd Y_g$, and a flat plane $F\subset P(c)$ with $c\subset N_a(F)$ such that $\sigma=\bd F=I_y\cup I_z\subset S$. Choose a sequence of pairwise distinct points $\xi_k^+\in I_y\setminus\{g^+,g^-\}$ with $0<\dT(\xi_k^+,g^+)<\pi/2$ and $\dT(\xi_k^+,g^+)\to0$, and let $\xi_k^-\in I_z\setminus\{g^+,g^-\}$ be their antipodes in $\sigma$.
+
+For each $k$, \cref{lem:rt_local_geod} yields embedded local geodesics $\alpha_{k,l}^+\subset\tits X$ with $\alpha_{k,l}^+\cap\sigma=\partial\alpha_{k,l}^+=\{\xi_k^+,y_{k,l}\}$, $\dT(y_{k,l},\xi_k^-)\to0$, and $\operatorname{length}(\alpha_{k,l}^+)\to\pi$ as $l\to\infty$. Applying \cref{prop:rt_half_plane} produces a flat plane $\tilde F_k\subset P(c)$ with $c\subset N_a(\tilde F_k)$ and a flat half-plane $\tilde H_k\subset X$ with boundary line $\tilde h_k\subset\tilde F_k$ such that $\bd\tilde H_k\cap\bd\tilde F_k=\bd\tilde h_k$ and $\dT(\bd\tilde h_k,\{g^+,g^-\})=\dT(\xi_k^+,g^+)\in(0,\pi/2)$. Since $\dT(\bd\tilde h_k,\{g^+,g^-\})\to0$, this contradicts \cref{lem:rt_no_accum}.
+\end{proof}
+
+
+\section{Subgroups of higher-rank \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} groups}\label{sec:higher_rank}
+
+In this section we prove the Tits alternative for every subgroup of a $\mathrm{CAT}(0)$ group whose irreducible factors each either have flat rank one or admit no rank-one isometry from the group. Neither geodesic completeness nor a lower bound on the rank beyond two is assumed, and the factor actions need not be discrete.
+
+\begin{theorem}\label{thm:higher_rank}
+Let $\Gamma$ act properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ space $X$. Let $X'=\RR^m\times X_1\times\dots\times X_k$ be a minimal nonempty closed convex $\Gamma$-invariant splitting into a Euclidean factor and irreducible unbounded non-Euclidean factors \cite[Theorem 1.9]{CM09}, let $\Gamma_0\le\Gamma$ be the finite-index subgroup preserving the factors, and let $\Gamma_i\le\Is(X_i)$ be the projection of $\Gamma_0$.
+\begin{enumerate}
+\item If a finitely generated subgroup $H\le\Gamma_0$ admits a symmetric generating probability measure $\mu$ whose random walk has finite first moment and positive drift on some factor $X_i$ that either has flat rank one or has Tits boundary $\tits X_i$ a thick spherical building without round sphere join factor, then $H$ contains a nonabelian free subgroup $\Ftwo$.
+\item In particular, if for every $i\in\{1,\dots,k\}$ either $X_i$ has flat rank one or $\Gamma_i$ contains no rank-one isometry of $X_i$, then every subgroup $H\le\Gamma$ is virtually abelian or contains $\Ftwo$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}\label{rem:reduction_rank_one}
+For an arbitrary $\mathrm{CAT}(0)$ group $\Gamma$, \cref{thm:higher_rank}(1) shows that any finitely generated nonamenable subgroup $H\le\Gamma_0$ without $\Ftwo$ must have zero drift on every factor $X_i$ that has flat rank one or whose Tits boundary is a thick spherical building. Since a symmetric random walk has zero drift on $\RR^m$ (\cref{lem:zero_drift_eucl}) and positive drift on $X'$, the general strong Tits alternative reduces to the case where $H$ has positive drift on an irreducible factor $X_i$ of flat rank at least two for which $\Gamma_i$ contains a rank-one isometry. In particular, in flat rank two \cref{thm:higher_rank}(2) covers every space whose minimal splitting has at least two unbounded factors, including all uniform lattices in products of trees or of proper Gromov hyperbolic $\mathrm{CAT}(0)$ spaces. Moreover, if $X_i$ has flat rank two and $\Gamma_i\le\Is(X_i)$ is discrete (so $\Gamma_i$ acts geometrically on $X_i$), then any finitely generated subgroup $H\le\Gamma_0$ whose symmetric generating random walk of finite first moment has positive drift on $X_i$ has non-virtually-abelian image $H_i\le\Gamma_i$ (otherwise passing to a finite-index free abelian subgroup of $H_i$ and its first-return walk contradicts \cite[Theorem II.7.1]{BH99} and \cref{lem:zero_drift_eucl}), whence \cref{thm:rank_two} yields $\Ftwo\le H_i$ and therefore $\Ftwo\le H$.
+\end{remark}
+
+\subsection{A missing-distance criterion for free subgroups}\label{subsec:missing_dist}
+
+Throughout this subsection, $Y$ is a proper $\mathrm{CAT}(0)$ space with basepoint $o\in Y$, $H$ is a countable group acting by isometries on $Y$ (not assumed discrete or faithful), and $\mu$ is a symmetric probability measure on $H$ whose support generates $H$ and which has finite first moment on $Y$, meaning $\sum_{h\in H}\mu(h)\,d(o,ho)<\infty$. Let $(g_n)_{n\in\ZZ}$ be i.i.d.\ with law $\mu$, and define the two-sided random walk by $w_0=1$, $w_n=g_1\cdots g_n$, and $w_{-n}=g_0^{-1}\cdots g_{1-n}^{-1}$ for $n\ge1$. Assume the linear drift
+\[
+\ell=\lim_{n\to\infty}\frac{1}{n}\EE\,d(o,w_n o)
+\]
+is strictly positive. By Kingman's subadditive ergodic theorem, $\frac{1}{n}d(o,w_n o)\to\ell$ almost surely. By the theorem of Karlsson and Margulis \cite[Theorem 2.1]{KM99}, for almost every sample path $\omega$ there exist unique boundary points $\xi_+(\omega),\xi_-(\omega)\in\bd Y$ such that $w_n o$ (resp.\ $w_{-n} o$) stays at distance $o(n)$ from the geodesic ray from $o$ to $\xi_+(\omega)$ (resp.\ $\xi_-(\omega)$). Both $\xi_+$ and $\xi_-$ have the same hitting law $\nu$ on $\bd Y$ (since $\mu$ is symmetric), which is $\mu$-stationary and has compact support $S=\operatorname{supp}\nu\subset\bd Y$.
+
+We record three standard consequences of $\ell>0$:
+\begin{enumerate}
+\item[(R1)] \emph{Generic antipodality.} Because $d(w_{-n}o,w_n o)=d(o,w_{-n}^{-1}w_n o)$ has the law of $d(o,w_{2n}o)=2\ell n+o(n)$ in probability (hence along subsequences almost surely) and $w_{\pm n}o$ track the rays to $\xi_\pm$ with error $o(n)$, we have $\ang(\xi_+,\xi_-)=\pi$ for $\nu\times\nu$-almost every pair $(\xi_+,\xi_-)$.
+\item[(R2)] \emph{$H$-duality of $S\times S$.} Fix a bounded compatible metric $\rho$ on $\overline{Y}$. Because $w_n o\to\xi_+$ almost surely, we have $\lim_{k\to\infty}\sup_{n\ge k}\EE\,\rho(w_n o,w_k o)=0$. By symmetry of $\mu$, reversing the increments shows that $w_n^{-1}o=g_n^{-1}\cdots g_1^{-1}o$ has the same joint distribution with $g_n^{-1}\cdots g_{n-k+1}^{-1}o$ as $w_n o$ has with $w_k o$, so $\lim_{k\to\infty}\sup_{n\ge k}\EE\,\rho(w_n^{-1}o,g_n^{-1}\cdots g_{n-k+1}^{-1}o)=0$. For $n\ge2k$ the two approximating blocks $w_k o$ and $g_n^{-1}\cdots g_{n-k+1}^{-1}o$ are independent and each converges in law to $\nu$ as $k\to\infty$. Hence $(w_n o,w_n^{-1}o)$ converges in law to $\nu\times\nu$ on $\overline{Y}\times\overline{Y}$. In particular, for every $(\xi,\zeta)\in S\times S$ there is a sequence $(a_n)$ in $H$ with $a_n o\to\xi$ and $a_n^{-1}o\to\zeta$.
+\item[(R3)] \emph{Double ergodicity.} Let $(B,\nu_B)$ be the Poisson boundary of $(H,\mu)$, so $\xi_+:B\to S$ is an $H$-equivariant measurable map pushing $\nu_B$ forward to $\nu$. By Kaimanovich's double ergodicity theorem \cite{Kai03}, the diagonal action of $H$ on $(B\times B,\nu_B\times\nu_B)$, and hence on $(S\times S,\nu\times\nu)$, is ergodic.
+\end{enumerate}
+
+We also use the following form of $\pi$-convergence (Papasoglu--Swenson \cite[Lemma 19]{PS09}); we include the short proof to confirm that discreteness is not required.
+
+\begin{lemma}\label{lem:pi_conv}
+Let $(a_n)$ be isometries of a proper $\mathrm{CAT}(0)$ space $Y$ with $a_n o\to\xi\in\bd Y$ and $a_n^{-1}o\to\zeta\in\bd Y$. If $p_n\to p$ and $a_n p_n\to p'$ in $\bd Y$, then
+\[
+\ang(\xi,p')+\ang(\zeta,p)\le\pi.
+\]
+\end{lemma}
+
+\begin{proof}
+For $z\in Y\cup\bd Y$ and $r\ge0$, write $z(r)$ for the point at distance $r$ from $o$ on the segment or ray from $o$ to $z$ (when defined). Set $\alpha=\ang(\zeta,p)$. If $\alpha=0$, then $\ang(\xi,p')+\alpha\le\pi$ is immediate; assume $\alpha>0$ and fix $0<\varepsilon<\alpha$. Choose $s>0$ so that the comparison angle $\widetilde{\angle}_o(\zeta(s),p(s))$ exceeds $\alpha-\varepsilon$. Put $x_n=a_n^{-1}o$. For all sufficiently large $n$, we have $d(o,x_n)\ge s$ and $\widetilde{\angle}_o(x_n(s),p_n(s))>\alpha-\varepsilon$. By monotonicity of comparison angles, $\widetilde{\angle}_o(x_n,p_n(r))>\alpha-\varepsilon>0$ for all $r>\max\{s,d(o,x_n)\}$. In the Euclidean comparison triangle for $(o,x_n,p_n(r))$ (including the collinear case $\widetilde{\angle}_o=\pi$, where $\widetilde{\angle}_{x_n}=0$), this gives $\widetilde{\angle}_{x_n}(o,p_n(r))<\pi-\alpha+\varepsilon$. Applying the isometry $a_n$, we obtain
+\[
+\widetilde{\angle}_o\bigl(a_n o,\,a_n(p_n(r))\bigr)<\pi-\alpha+\varepsilon.
+\]
+Fix $t>0$. For each large $n$ with $d(o,a_n o)\ge t$ and all sufficiently large $r$, monotonicity gives
+\[
+\widetilde{\angle}_o\bigl((a_n o)(t),\,(o,a_n(p_n(r)))(t)\bigr)<\pi-\alpha+\varepsilon.
+\]
+As $r\to\infty$ with $n$ fixed, $a_n(p_n(r))$ lies at distance $r$ along the ray from $a_n o$ to $a_n p_n$, so $(o,a_n(p_n(r)))(t)\to (a_n p_n)(t)$. Letting $r\to\infty$ yields $\widetilde{\angle}_o((a_n o)(t),(a_n p_n)(t))\le\pi-\alpha+\varepsilon$. Letting $n\to\infty$ gives $\widetilde{\angle}_o(\xi(t),p'(t))\le\pi-\alpha+\varepsilon$, and letting $t\to\infty$ yields $\ang(\xi,p')\le\pi-\alpha+\varepsilon$. Since $\varepsilon>0$ is arbitrary, the claim follows.
+\end{proof}
+
+\begin{lemma}[Constancy lemma]\label{lem:constancy}
+Let $M\subset S$ be a minimal nonempty closed $H$-invariant subset. There exists $\theta_M\in[\pi/2,\pi]$ such that:
+\begin{enumerate}
+\item for every $p\in M$, we have $\ang(p,\xi)=\theta_M$ for $\nu$-almost every $\xi\in S$;
+\item for $\nu$-almost every $\xi\in S$, we have $\ang(\xi,p)\in[\pi-\theta_M,\theta_M]$ for all $p\in M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $c\in[0,\pi)$, define $f_c:M\to[0,1]$ by $f_c(p)=\nu\{\xi\in S:\ang(p,\xi)\le c\}$. Because $\ang$ is jointly lower semicontinuous for the cone topology \cite[Proposition II.9.5]{BH99}, the set $\{(p,\xi):\ang(p,\xi)\le c\}$ is closed, so $f_c$ is upper semicontinuous by reverse Fatou's lemma. Because $\nu$ is $\mu$-stationary and $\mu$ is symmetric, $f_c$ is $\mu$-harmonic:
+\[
+f_c(p)=\sum_{g\in H}\mu(g)\,f_c(g^{-1}p)\qquad(p\in M).
+\]
+Since $M$ is compact, $f_c$ attains its maximum on a nonempty closed subset $M_c\subset M$. Harmonicity implies that $g^{-1}p\in M_c$ whenever $p\in M_c$ and $g\in\operatorname{supp}\mu$; as $\operatorname{supp}\mu$ is symmetric and generates $H$, $M_c$ is $H$-invariant, hence $M_c=M$ by minimality. Thus $f_c$ is constant on $M$.
+
+Fix $p\in M$. Given the first $n$ steps $g_1,\dots,g_n$ of the walk, the conditional probability of the event $E_c=\{\ang(p,\xi_+)\le c\}$ is
+\[
+\PP(E_c\mid g_1,\dots,g_n)=\nu\{\xi':\ang(p,w_n\xi')\le c\}=f_c(w_n^{-1}p)=f_c(p),
+\]
+which does not depend on $g_1,\dots,g_n$. By L\'evy's zero--one law, $\mathbf{1}_{E_c}=f_c(p)$ almost surely, so $f_c(p)\in\{0,1\}$. Putting $\theta_M=\inf\{c\in[0,\pi]:f_c(p)=1\}$ (with $f_\pi\equiv1$) gives $\ang(p,\xi)=\theta_M$ for $\nu$-almost every $\xi$, independent of $p\in M$.
+
+Taking a single $p\in M$ and a generic antipodal pair $(\xi,\zeta)$ with $\ang(p,\xi)=\ang(p,\zeta)=\theta_M$ gives $\pi=\ang(\xi,\zeta)\le2\theta_M$, so $\theta_M\ge\pi/2$. For (2), let $\{p_j\}_{j\ge1}$ be a countable cone-dense subset of the compact metrizable space $M$. For $\nu$-almost every $\xi\in S$, we have $\ang(\xi,p_j)=\theta_M$ for all $j$; by lower semicontinuity, the closed set $\{p\in M:\ang(\xi,p)\le\theta_M\}$ contains $\{p_j\}$, hence equals $M$. For $\nu$-almost every $\xi$, there exists $\zeta\in S$ with $\ang(\xi,\zeta)=\pi$ and $\ang(\zeta,p)\le\theta_M$ for all $p\in M$, whence $\ang(\xi,p)\ge\pi-\ang(\zeta,p)\ge\pi-\theta_M$ for all $p\in M$.
+\end{proof}
+
+For $(\xi,\zeta)\in S\times S$ with $\ang(\xi,\zeta)=\pi$, define the set of realized intermediate angles
+\[
+R(\xi,\zeta)=\bigl\{r\in[\pi-\theta_M,\theta_M]:\exists q\in M\text{ with }\ang(\xi,q)=r\text{ and }\ang(q,\zeta)=\pi-r\bigr\}.
+\]
+
+\begin{proposition}[Missing-distance criterion]\label{prop:missing_dist}
+Keep the setting of \cref{lem:constancy}.
+\begin{enumerate}
+\item There is a closed subset $R\subset[\pi-\theta_M,\theta_M]$, symmetric under $r\mapsto\pi-r$, such that $R(\xi,\zeta)=R$ for $\nu\times\nu$-almost every $(\xi,\zeta)\in S\times S$.
+\item If $\theta_M>\pi/2$ and $R\ne[\pi-\theta_M,\theta_M]$, then $H$ contains $\Ftwo$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $\mathcal{A}=\{(\xi,\zeta)\in S\times S:\ang(\xi,\zeta)=\pi\}$, which has full $\nu\times\nu$-measure by (R1). For any $(\xi,\zeta)\in\mathcal{A}$, compactness of $M$, lower semicontinuity of $\ang$, and the triangle inequality imply that $R(\xi,\zeta)$ is closed. For any closed interval $I=[a,b]\subset[0,\pi]$, the set
+\[
+\mathcal{E}_I=\bigl\{(\xi,\zeta)\in\mathcal{A}:\exists q\in M\text{ with }\ang(\xi,q)\in I\text{ and }\ang(q,\zeta)=\pi-\ang(\xi,q)\bigr\}
+\]
+is closed in $\mathcal{A}$ (hence Borel) and $H$-invariant. By double ergodicity (R3), $(\nu\times\nu)(\mathcal{E}_I)\in\{0,1\}$. Taking $I$ over all closed rational subintervals of $[\pi-\theta_M,\theta_M]$ together with the two singletons $\{\pi-\theta_M\}$ and $\{\theta_M\}$ shows that $R(\xi,\zeta)$ is almost surely equal to one fixed closed subset $R\subset[\pi-\theta_M,\theta_M]$. Since $r\in R(\xi,\zeta)$ if and only if $\pi-r\in R(\zeta,\xi)$, and $(\xi,\zeta)$ has the same law as $(\zeta,\xi)$, the set $R$ is symmetric under $r\mapsto\pi-r$.
+
+(2) Suppose $R\ne[\pi-\theta_M,\theta_M]$. Since $R$ is closed and symmetric, there exists $r\in(\pi-\theta_M,\theta_M)\setminus R$ with $r\le\pi/2$. For $x\in S$, set
+\[
+B(x)=\{q\in M:\ang(x,q)\le r\},\qquad O(x)=\{q\in M:\ang(x,q)>\pi-r\}.
+\]
+By lower semicontinuity of $\ang$, $B(x)$ is closed (hence compact) in $M$ and $O(x)$ is open in $M$.
+
+Fix $p_0\in M$ in advance. Choose four independent points $\xi_a,\zeta_a,\xi_b,\zeta_b$ from $(S,\nu)$ so that, for all distinct $x,y\in\{\xi_a,\zeta_a,\xi_b,\zeta_b\}$, we have $\ang(x,y)=\pi$, $R(x,y)=R$, and $\ang(p_0,x)=\theta_M$ (this holds with probability $1$ by (R1), (1), and \cref{lem:constancy}(1)). Then:
+\begin{itemize}
+\item Since $\pi-\theta_M<r<\theta_M$, we have $p_0\in O(x)\setminus B(x)$ for each $x\in\{\xi_a,\zeta_a,\xi_b,\zeta_b\}$.
+\item For distinct $x,y\in\{\xi_a,\zeta_a,\xi_b,\zeta_b\}$, we have $B(x)\subset O(y)$: if $q\in B(x)$, then $\ang(y,q)\ge\pi-\ang(x,q)\ge\pi-r$, and equality would give $\ang(x,q)=r$ and $\ang(y,q)=\pi-r$, contradicting $r\notin R(x,y)$.
+\item The four compact sets $B(x)$ are pairwise disjoint: if $q\in B(x)\cap B(y)$ for $x\ne y$, then since $r\le\pi/2$ we have $\pi=\ang(x,y)\le\ang(x,q)+\ang(y,q)\le2r\le\pi$, forcing $\ang(x,q)=\ang(y,q)=\pi/2=r$ and hence $r\in R(x,y)$, a contradiction.
+\end{itemize}
+Choose pairwise disjoint open neighbourhoods $U(x)\supset B(x)$ in $M$ ($x\in\{\xi_a,\zeta_a,\xi_b,\zeta_b\}$) such that $p_0\notin\overline{U(x)}$ and $\overline{U(x)}\subset O(y)$ for all $y\ne x$.
+
+By (R2) there exist sequences $(a_n)$ and $(b_n)$ in $H$ with $a_n o\to\xi_a$, $a_n^{-1}o\to\zeta_a$, $b_n o\to\xi_b$, and $b_n^{-1}o\to\zeta_b$. Consider the compact set $K=\{p_0\}\cup\overline{U(\xi_a)}\cup\overline{U(\xi_b)}\cup\overline{U(\zeta_b)}\subset O(\zeta_a)$. We claim that $a_n(K)\subset U(\xi_a)$ for all sufficiently large $n$. Otherwise there exist $p_k\in K$ and $n_k\to\infty$ with $a_{n_k}p_k\notin U(\xi_a)$; passing to a subsequence with $p_k\to p\in K$ and $a_{n_k}p_k\to p'\in M\setminus U(\xi_a)$, \cref{lem:pi_conv} gives
+\[
+\ang(\xi_a,p')\le\pi-\ang(\zeta_a,p)<\pi-(\pi-r)=r,
+\]
+so $p'\in B(\xi_a)\subset U(\xi_a)$, a contradiction. The same argument applies to $a_n^{-1}$, $b_n$, and $b_n^{-1}$. Thus, for a sufficiently large $n$, the elements $a=a_n$ and $b=b_n$ satisfy
+\begin{align*}
+a\bigl(\{p_0\}\cup U(\xi_a)\cup U(\xi_b)\cup U(\zeta_b)\bigr)&\subset U(\xi_a), &
+a^{-1}\bigl(\{p_0\}\cup U(\zeta_a)\cup U(\xi_b)\cup U(\zeta_b)\bigr)&\subset U(\zeta_a),\\
+b\bigl(\{p_0\}\cup U(\xi_a)\cup U(\zeta_a)\cup U(\xi_b)\bigr)&\subset U(\xi_b), &
+b^{-1}\bigl(\{p_0\}\cup U(\xi_a)\cup U(\zeta_a)\cup U(\zeta_b)\bigr)&\subset U(\zeta_b).
+\end{align*}
+Every nontrivial reduced word in $a^{\pm1},b^{\pm1}$ maps $p_0$ into one of the four sets $U(x)$, none of which contains $p_0$. Hence $\langle a,b\rangle\cong\Ftwo$.
+\end{proof}
+
+\subsection{Equators of opposite vertices in spherical buildings}\label{subsec:equators}
+
+We follow the definitions of metric spherical buildings in \cite[Section 3.A]{CM15} and \cite[Section 3.2]{KL97}. Throughout, metric spherical building structures on visual boundaries are understood with respect to the Tits angle $\ang=\min\{\dT,\pi\}$, which coincides with $\dT$ whenever $\dim Z\ge1$ and gives pairwise distances $\pi$ when $\dim Z=0$. Let $Z$ be a thick metric spherical building modelled on a spherical Coxeter complex $(\Sigma_0,W)$ without round sphere join factor (meaning that $W$ fixes no nonzero vector in the ambient Euclidean space $\RR^{N}$ of $\Sigma_0=S^{N-1}$, where $N=1+\dim Z$). We allow $\dim Z=0$, in which case $Z$ is a discrete $\mathrm{CAT}(1)$ space of at least three points at pairwise distance $\pi$, $\Sigma_0=S^0$, $W=\{1,w_0\}$, and the wall set is empty. Let $\Delta\subset\Sigma_0$ be a fixed model chamber, a spherical simplex whose inward unit facet normals $n_1,\dots,n_N\in\RR^N$ form a basis of $\RR^N$ and whose unit vertices $u_1,\dots,u_N\in\Sigma_0$ satisfy $\langle u_a,n_b\rangle=0$ for $a\ne b$ and $\langle u_a,n_a\rangle>0$. Let $\mathcal{A}$ be the atlas of isometric charts $\iota:\Sigma_0\to Z$, and let $\theta_Z:Z\to\Delta$ be the type map, characterized by $\theta_Z(\iota(x))=W x\cap\Delta$ for all $\iota\in\mathcal{A}$ and $x\in\Sigma_0$.
+
+Recall that if $Y$ is a proper $\mathrm{CAT}(0)$ space whose Tits boundary $Z=(\bd Y,\ang)$ is a thick spherical building without round sphere factor, then:
+\begin{enumerate}
+\item[(SB-top)] $\theta_Z:\bd Y\to\Delta$ is continuous for the cone topology. If $\dim Z=0$ then $\Delta$ is a singleton and this is immediate. Assume $\dim Z\ge1$, and let $\xi_n\to\xi$ in $\bd Y$ with $\theta_Z(\xi_n)\to s\in\Delta$. Choose an apartment $\sigma$ containing $\xi$ with antipode $-\xi\in\sigma$. By \cite[Lemma 2.10]{CM15} and the triangle inequality, $A_n=\Ant(\xi_n)\cap\sigma$ is nonempty and satisfies $\ang(\xi_n,p)=\pi-d_\sigma(p,A_n)$ for all $p\in\sigma$; because every point of $A_n$ has type $\operatorname{op}(\theta_Z(\xi_n))$ in the apartment $\sigma$, we have $|A_n|\le|W|$. A Hausdorff limit $A\subset\sigma$ of a subsequence of $A_n$ consists of points of type $\operatorname{op}(s)$, and lower semicontinuity gives $\pi-d_\sigma(p,-\xi)=\ang(\xi,p)\le\pi-d_\sigma(p,A)$ for all $p\in\sigma$; taking $p=-\xi$ gives $-\xi\in A$, so $\theta_Z(\xi)=s$.
+\item[(SB-fin)] For fixed $s,s'\in\Delta$, the set $\{\ang(p,q):p,q\in Z,\ \theta_Z(p)=s,\ \theta_Z(q)=s'\}$ is finite, because any two points of $Z$ lie in a common apartment and $W$ is finite.
+\end{enumerate}
+
+For opposite points $\eta,\eta'\in Z$ ($\ang(\eta,\eta')=\pi$), put
+\[
+\operatorname{Link}_Z(\eta,\eta')=\{q\in Z:\ang(\eta,q)=\ang(\eta',q)=\pi/2\}.
+\]
+By \cite[Lemma 2.7]{CM15}, $\operatorname{Link}_Z(\eta,\eta')$ is closed and $\pi$-convex in $Z$.
+
+\begin{lemma}\label{lem:equator_building}
+Let $Z$ be a thick metric spherical building modelled on $(\Sigma_0,W)$ with no round sphere factor and $\dim Z\ge1$. Let $\eta,\eta'\in Z$ be opposite points such that $\eta$ is a vertex of $Z$, with $v_0=\theta_Z(\eta)\in\Delta$. Set $E=\{x\in\Sigma_0:\langle x,v_0\rangle=0\}$ and $W_{v_0}=\operatorname{Stab}_W(v_0)$. Then:
+\begin{enumerate}
+\item $(E,W_{v_0})$ is a spherical Coxeter complex of dimension $\dim Z-1$ with no nonzero $W_{v_0}$-fixed vector.
+\item Equipped with the atlas $\mathcal{A}'=\{\iota|_E:\iota\in\mathcal{A},\ \iota(v_0)=\eta,\ \iota(-v_0)=\eta'\}$, the space $Z'=\operatorname{Link}_Z(\eta,\eta')$ is a thick metric spherical building modelled on $(E,W_{v_0})$.
+\item Every type-preserving isometry of $Z$ that fixes $\eta$ and $\eta'$ restricts to a type-preserving isometry of $Z'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $v_0$ is a vertex of the Coxeter simplex $\Delta$, $W_{v_0}$ is the parabolic subgroup $W_J$ generated by the reflections in the $N-1$ walls of $\Delta$ containing $v_0$. These reflections preserve $E=v_0^\perp\cap\Sigma_0$, and their fixed subspace in $\RR^N$ is the line $\RR v_0$, whose intersection with $v_0^\perp$ is $\{0\}$. Thus $(E,W_{v_0})$ is a spherical Coxeter complex without round sphere factor. Its model chamber $\Delta'\subset E$ is the orthogonal projection of $\Delta\setminus\{v_0\}$ to $E$, rescaled to unit length.
+
+(2) Clearly $\mathcal{A}'$ satisfies the Weyl invariance axiom (SB0). For the transition axiom (SB2), if $\iota_1,\iota_2\in\mathcal{A}$ both map $(v_0,-v_0)$ to $(\eta,\eta')$, then $\iota_1^{-1}\circ\iota_2$ is the restriction of some $w\in W$; since $w(v_0)=\iota_1^{-1}(\iota_2(v_0))=v_0$, we have $w\in W_{v_0}$.
+
+To verify that any two points $q_1,q_2\in Z'$ lie in a common chart of $\mathcal{A}'$, we use the canonical combinatorial spherical building structure of $Z$ \cite[Lemma 3.3]{CM15}, with closed chamber set $\Ch$ and Weyl distance $\delta:\Ch\times\Ch\to W$. Let $R_\eta=\{C\in\Ch:\eta\in C\}$ and $R_{\eta'}=\{C\in\Ch:\eta'\in C\}$ be the residues of the opposite vertices $\eta$ and $\eta'$. Since $\ang(\eta,q_i)=\pi/2<\pi$, the unique geodesic $[\eta,q_i]$ starts inside some chamber $C_i\in R_\eta$ ($i=1,2$). Because $R_\eta$ is a spherical building of type $(W_J,J)$ \cite[Theorem 4.9]{AB08}, there exist chambers $D_1,D_2\in R_\eta$ opposite in $R_\eta$ (so $\delta(D_1,D_2)=w_J$, the longest element of $W_J$) such that $C_1$ and $C_2$ lie on minimal galleries between $D_1$ and $D_2$. Let $D_1'=\operatorname{proj}_{R_{\eta'}}(D_1)\in R_{\eta'}$ be the unique chamber of $R_{\eta'}$ closest to $D_1$. Because $\eta$ and $\eta'$ are opposite vertices, $\operatorname{proj}_{R_\eta}$ and $\operatorname{proj}_{R_{\eta'}}$ are mutual inverses \cite[Proposition 4.107]{AB08}, and $\ell(\delta(D_1',D_1))=\ell(w_0)-\ell(w_J)$. Hence, by the gate property of $R_\eta$,
+\[
+\ell(\delta(D_1',D_2))=\ell(\delta(D_1',D_1))+\ell(\delta(D_1,D_2))=\ell(w_0).
+\]
+Thus $D_1'$ and $D_2$ are opposite chambers of $Z$, so they determine a unique apartment $A=\iota(\Sigma_0)$ ($\iota\in\mathcal{A}$) of $Z$ \cite[Theorem 4.70]{AB08}. Because apartments are convex for minimal galleries, $A$ contains $D_1$, $C_1$, $C_2$, $\eta$, and $\eta'$. Precomposing $\iota$ with an element of $W$ arranges $\iota(v_0)=\eta$ and $\iota(-v_0)=\eta'$. For $i=1,2$, the geodesic $[\eta,q_i]\cup[q_i,\eta']$ of length $\pi$ starts in $C_i\subset A$ with the same initial direction at $\eta$ as a geodesic of length $\pi$ in $A$ from $\eta$ to $\eta'$. By the Lunule Lemma \cite[Lemma 2.9]{CM15}, two geodesics of length $\pi$ between $\eta$ and $\eta'$ forming angle $0$ at $\eta$ coincide. Therefore $q_1,q_2\in A\cap Z'=\iota(E)$.
+
+Finally, for thickness, any wall $M'$ of $Z'$ has the form $M'=\iota(M\cap E)=M_Z\cap Z'$, where $M_Z=\iota(M)$ is a wall of $Z$ containing $\eta$ and $\eta'$. Since $Z$ is thick, $M_Z$ is the common boundary of at least three distinct half-apartments $H_1,H_2,H_3\subset Z$. By \cite[Lemma 2.12]{CM15}, each union $H_a\cup H_b$ ($a\ne b$) is an apartment of $Z$ containing $\eta$ and $\eta'$, so $H_1\cap Z',H_2\cap Z',H_3\cap Z'$ are half-apartments of $Z'$ with common boundary wall $M'$. They are pairwise distinct because each $H_a$ is the spherical join $\{\eta,\eta'\}\circ(H_a\cap Z')$ by \cite[Lemma 2.7]{CM15}.
+
+(3) Let $g\in\Is(Z)$ preserve $\theta_Z$ and fix $\eta$ and $\eta'$. For any $\iota\in\mathcal{A}$ with $\iota(v_0)=\eta$ and $\iota(-v_0)=\eta'$, we have $g\circ\iota\in\mathcal{A}$ (as $g$ preserves the building structure and types by \cite[Corollary 3.7.4]{KL97}), with $(g\circ\iota)(v_0)=\eta$ and $(g\circ\iota)(-v_0)=\eta'$. For every $x\in E$, $\theta_{Z'}(g(\iota(x)))=W_{v_0}x\cap\Delta'=\theta_{Z'}(\iota(x))$.
+\end{proof}
+
+To track iterated equators under limits of flats, we record an elementary linear-algebraic criterion. Let $u_1,\dots,u_r$ ($1\le r\le N$) be distinct vertices of $\Delta$, reindexed as the first $r$ vertices of $\Delta$ with corresponding facet normals $n_1,\dots,n_r$. Apply Gram--Schmidt orthonormalization to $u_1,\dots,u_r$ to obtain orthonormal vectors $v_1,\dots,v_r\in\Sigma_0$ with $v_k\in\operatorname{span}(u_1,\dots,u_k)$ and $\langle v_k,n_k\rangle>0$. Notice that $v_1=u_1$, and for every $1\le k\le r$:
+\[
+\langle v_k,n_k\rangle>0,\qquad \langle v_k,n_b\rangle=0\quad\text{for all }b>k.
+\]
+Hence, for all sufficiently small positive numbers $0<\varepsilon_k\ll\dots\ll\varepsilon_2\ll1$ (putting $\varepsilon_1=1$), the unit vector
+\[
+p_k(\varepsilon)=\frac{v_1+\varepsilon_2 v_2+\dots+\varepsilon_k v_k}{\|v_1+\varepsilon_2 v_2+\dots+\varepsilon_k v_k\|}\in\Sigma_0
+\]
+satisfies $\langle p_k(\varepsilon),n_b\rangle>0$ for $1\le b\le k$ and $\langle p_k(\varepsilon),n_b\rangle=0$ for $b>k$, so $p_k(\varepsilon)$ lies in the interior of the $(k-1)$-face $\tau_k=\operatorname{conv}(u_1,\dots,u_k)\subset\Delta$. Moreover, $v_k$ is a vertex of the model chamber $\Delta_{k-1}$ of $(E_{k-1},W_{k-1})$, where $E_{k-1}=\{x\in\Sigma_0:\langle x,v_a\rangle=0\text{ for }1\le a<k\}$ and $W_{k-1}=\operatorname{Stab}_W(v_1,\dots,v_{k-1})$.
+
+\begin{lemma}\label{lem:gram_schmidt_type}
+Let $Z_0$ be a thick metric spherical building modelled on $(\Sigma_0,W)$ with no round sphere factor, and let $v_1,\dots,v_r\in\Sigma_0$ ($1\le r\le N$) be obtained by Gram--Schmidt from vertices $u_1,\dots,u_r$ of $\Delta$ as above. Suppose $\tilde\eta_1,\tilde\eta_1',\dots,\tilde\eta_r,\tilde\eta_r'\in Z_0$ are the coordinate endpoints of an isometrically embedded round $(r-1)$-sphere $\sigma\subset Z_0$ (so $\ang(\tilde\eta_a,\tilde\eta_a')=\pi$ and $\ang(\tilde\eta_a,\tilde\eta_b)=\ang(\tilde\eta_a,\tilde\eta_b')=\pi/2$ for $a\ne b$). Write $\tilde p_k(\varepsilon)\in\sigma$ for the point corresponding to $p_k(\varepsilon)$ in the positive orthant spanned by $\tilde\eta_1,\dots,\tilde\eta_k$.
+
+If for every $1\le k\le r$ and all sufficiently small $0<\varepsilon_k\ll\dots\ll\varepsilon_2\ll1$ we have $\theta_{Z_0}(\tilde p_k(\varepsilon))=\theta_{\Sigma_0}(p_k(\varepsilon))$, then for every $1\le k\le r$ the iterated equator
+\[
+\widetilde Z_{k-1}=\bigcap_{a=1}^{k-1}\operatorname{Link}_{Z_0}(\tilde\eta_a,\tilde\eta_a')\qquad(\widetilde Z_0=Z_0)
+\]
+is a thick metric spherical building modelled on $(E_{k-1},W_{k-1})$ with no round sphere factor, and $\tilde\eta_k$ is a vertex of $\widetilde Z_{k-1}$ of type $v_k\in\Delta_{k-1}$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $k$. For $k=1$, $\theta_{Z_0}(\tilde\eta_1)=\theta_{Z_0}(\tilde p_1)=\theta_{\Sigma_0}(v_1)=u_1$, so $\tilde\eta_1$ is a vertex of $Z_0$ of type $v_1=u_1$.
+
+Suppose the statement holds for $1,\dots,k-1$. Applying \cref{lem:equator_building} $k-1$ times shows that $\widetilde Z_{k-1}$ is a thick metric spherical building modelled on $(E_{k-1},W_{k-1})$ without round sphere factor, whose atlas consists of the restrictions to $E_{k-1}$ of charts $\iota\in\mathcal{A}$ sending $(v_a,-v_a)\mapsto(\tilde\eta_a,\tilde\eta_a')$ for $1\le a\le k-1$. Since $\tilde\eta_k\in\widetilde Z_{k-1}$, choose such a chart $\iota\in\mathcal{A}$ with $\tilde\eta_k\in\iota(E_{k-1})$, and put $w_k=\iota^{-1}(\tilde\eta_k)\in E_{k-1}$. Precomposing $\iota$ with an element of $W_{k-1}$ arranges $w_k\in\Delta_{k-1}$, so $\langle w_k,n_b\rangle\ge0$ for all $b\ge k$.
+
+Because every two points of the positive orthant spanned by $\tilde\eta_1,\dots,\tilde\eta_k$ have distance at most $\pi/2<\pi$, uniqueness of geodesics of length strictly less than $\pi$ in the $\mathrm{CAT}(1)$ space $Z_0$ implies that the positive orthants spanned by $\tilde\eta_1,\dots,\tilde\eta_k$ in $\sigma$ and in $\iota(\Sigma_0)$ coincide. Hence
+\[
+\iota\Bigl(\frac{v_1+\varepsilon_2 v_2+\dots+\varepsilon_{k-1}v_{k-1}+\varepsilon_k w_k}{\|v_1+\varepsilon_2 v_2+\dots+\varepsilon_{k-1}v_{k-1}+\varepsilon_k w_k\|}\Bigr)=\tilde p_k(\varepsilon).
+\]
+For sufficiently small $0<\varepsilon_k\ll\dots\ll\varepsilon_2\ll1$, the vector $q(\varepsilon)$ inside $\iota(\cdot)$ has $\langle q(\varepsilon),n_b\rangle>0$ for $1\le b\le k-1$ and $\langle q(\varepsilon),n_b\rangle=\varepsilon_k\langle w_k,n_b\rangle/\|{\cdots}\|\ge0$ for $b\ge k$, so $q(\varepsilon)\in\Delta$. Since $\iota$ preserves types,
+\[
+q(\varepsilon)=\theta_{\Sigma_0}(q(\varepsilon))=\theta_{Z_0}(\tilde p_k(\varepsilon))=\theta_{\Sigma_0}(p_k(\varepsilon))=p_k(\varepsilon)\in\operatorname{int}(\tau_k).
+\]
+Thus $\langle w_k,n_b\rangle=0$ for all $b>k$ and $\langle w_k,n_k\rangle>0$. Combined with $w_k\in E_{k-1}$, this uniquely forces $w_k=v_k$. Hence $\tilde\eta_k=\iota(v_k)$ is a vertex of $\widetilde Z_{k-1}$ of type $v_k$.
+\end{proof}
+
+\subsection{Parallel-set stabilization and proof of the main theorem}\label{subsec:proof_higher_rank}
+
+We begin with two elementary lemmas.
+
+\begin{lemma}\label{lem:zero_drift_eucl}
+Let $H$ be a countable group acting by isometries on $\RR^m$ and $\mu$ a symmetric generating probability measure on $H$ of finite first moment. Then the random walk $(H,\mu)$ has zero drift on $\RR^m$.
+\end{lemma}
+
+\begin{proof}
+For $m=0$ this is trivial. For $m\ge1$, suppose to the contrary that the drift $\ell$ on $\RR^m$ is positive. Let $\nu$ be the hitting measure on $\bd\RR^m=S^{m-1}$. By (R1), $\ang(\xi,\zeta)=\pi$ for $\nu\times\nu$-almost every $(\xi,\zeta)$, which on $S^{m-1}$ means $\zeta=-\xi$ almost surely. Because $\xi$ and $\zeta$ are independent with the same law $\nu$, this forces $\nu$ to be a Dirac mass $\delta_{v_0}$ with $v_0=-v_0$, impossible.
+\end{proof}
+
+\begin{lemma}[Parallel-set stabilization]\label{lem:stabilize}
+Let $\Gamma$ act properly discontinuously and cocompactly on a proper $\mathrm{CAT}(0)$ space $X$, and let $H\le\Gamma$ be a finitely generated subgroup fixing a point $\xi\in\bd X$. Fix a ray $r_0:[0,\infty)\to X$ pointing to $\xi$. Then there exist $\gamma\in\Gamma$, a sequence $(g_n)$ in $\Gamma$, and $t_n\to\infty$ such that:
+\begin{enumerate}
+\item $g_n h g_n^{-1}=\gamma h\gamma^{-1}$ for all $h\in H$ and all $n\ge1$;
+\item $s\mapsto g_n r_0(t_n+s)$ converges locally uniformly on $\RR$ to a geodesic line $\sigma:\RR\to X$ with endpoints $\eta=\sigma(+\infty)$ and $\eta'=\sigma(-\infty)$;
+\item $\gamma H\gamma^{-1}$ fixes $\eta$ and $\eta'$, hence stabilizes the parallel set $P(\eta,\eta')\cong\RR\times W$ and its product splitting, with each $h'\in\gamma H\gamma^{-1}$ acting on the $\RR$-factor by translation $t\mapsto t+\beta_\eta(h')$, where $\beta_\eta$ is the signed Busemann homomorphism toward $\eta$;
+\item for any symmetric probability measure $\mu$ on $H$ of finite first moment, the drift of $(\gamma H\gamma^{-1},\gamma\mu\gamma^{-1})$ on $W$ equals the drift of $(H,\mu)$ on $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This is a specialization of Caprace--Monod \cite[Propositions 3.7 and 3.13]{CM13} using discreteness of $\Gamma$. Fix $o\in X$. Since $\Gamma$ acts cocompactly, there exist $D<\infty$, $g_n\in\Gamma$, and $t_n\to\infty$ with $d(g_n^{-1}o,r_0(t_n))\le D$ for all $n$. For any $h\in H$, the rays $r_0$ and $h r_0$ are asymptotic, so $t\mapsto d(r_0(t),h r_0(t))$ is nonincreasing and bounded by $d(r_0(0),h r_0(0))$. Thus
+\[
+d(o,g_n h g_n^{-1}o)=d(g_n^{-1}o,h g_n^{-1}o)\le 2D+d(r_0(0),h r_0(0))
+\]
+is bounded independently of $n$. Since $\Gamma$ acts properly discontinuously on $X$, bounded subsets of $\Gamma$ are finite. Because $H$ is finitely generated, passing to a subsequence makes $g_n h g_n^{-1}$ independent of $n$ for every generator $h$ of $H$, hence for every $h\in H$; setting $\gamma=g_1$ gives (1).
+
+Since $d(g_n r_0(t_n),o)\le D$ and $X$ is proper, passing to a further subsequence gives (2). For any $h\in H$ and $s\in\RR$, once $t_n+s\ge0$ we have
+\[
+d\bigl(\gamma h\gamma^{-1}g_n r_0(t_n+s),\,g_n r_0(t_n+s)\bigr)=d\bigl(h r_0(t_n+s),\,r_0(t_n+s)\bigr)\le d(r_0(0),h r_0(0)).
+\]
+Letting $n\to\infty$ shows that $\gamma h\gamma^{-1}$ moves every point of $\sigma(\RR)$ by at most $d(r_0(0),h r_0(0))$, so $\gamma H\gamma^{-1}$ fixes $\eta=\sigma(+\infty)$ and $\eta'=\sigma(-\infty)$. By \cite[Theorem II.2.14]{BH99}, $P(\eta,\eta')$ is a closed convex subset of $X$ splitting isometrically as $\RR\times W$ with $\bd\RR=\{\eta,\eta'\}$, and every isometry fixing $\eta$ and $\eta'$ preserves this splitting and acts on $\RR$ by translation by $\beta_\eta$, giving (3).
+
+For (4), fix $o'=(0,w_0)\in P(\eta,\eta')=\RR\times W$. For every $h\in H$, writing $h'=\gamma h\gamma^{-1}$,
+\[
+d_X(o',h'o')^2=\beta_\eta(h')^2+d_W(w_0,h'w_0)^2.
+\]
+Since $|\beta_\eta(h')|\le d_X(o',h'o')$ and $\mu$ has finite first moment and is symmetric, $\beta_\eta(\gamma w_n\gamma^{-1})$ is a sum of $n$ i.i.d.\ integrable mean-zero real random variables. By the strong law of large numbers (and $L^1$ convergence), $|\beta_\eta(\gamma w_n\gamma^{-1})|/n\to0$ in $L^1$. As $|d_X(o',\gamma w_n\gamma^{-1}o')-d_X(o,w_n o)|\le 2d_X(\gamma^{-1}o',o)$, the drifts on $W$ and $X$ coincide.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:higher_rank}]
+We first deduce (2) from (1). Let $H\le\Gamma$ be any subgroup. If $H$ is amenable, then $H$ is virtually abelian by Caprace \cite[Corollary 1.3]{Cap09} (see also \cite[Corollary B]{AB98}). Otherwise $H$ is nonamenable, so it contains a finitely generated nonamenable subgroup $H'$. Put $H_0=H'\cap\Gamma_0$, which is finitely generated and nonamenable, and let $\mu$ be the uniform measure on a finite symmetric generating set of $H_0$ containing the identity. Since $H_0$ is nonamenable and acts properly on $X'$ (whose $\Gamma$-orbits grow at most exponentially), the random walk $(H_0,\mu)$ has positive drift $\ell>0$ on $X'$ by Kesten's theorem. By \cref{lem:zero_drift_eucl}, the drift of $(H_0,\mu)$ on $\RR^m$ is zero. Since $d_{X'}\le d_{\RR^m}+\sum_{i=1}^k d_{X_i}$, the drift $\ell_i$ on some irreducible factor $X_i$ is positive. Under the hypothesis of (2), either $X_i$ has flat rank one, or $\Gamma_i$ acts cocompactly and minimally on the irreducible unbounded non-Euclidean proper $\mathrm{CAT}(0)$ space $X_i$ without a rank-one isometry and without a finite-index subgroup fixing a point at infinity \cite[Lemma 4.1]{WTA26}, so $(\bd X_i,\ang)$ is a thick irreducible spherical building of dimension at least one by \cite[Theorem 1.4 and Lemma 4.3]{WTA26} (extending \cite[Theorem 1]{CLS26b} to non-discrete cocompact actions and ruling out nontrivial spherical joins). In either case (1) yields $\Ftwo\le H_0\le H$.
+
+Now we prove (1). Suppose first that the factor $X_i$ has flat rank one. Since $\Gamma_i$ acts cocompactly on $X_i$, we have $\dim\tits X_i=0$ by \cite[Theorem C]{Kle99}. Hence $\ang(p,q)\in\{0,\pi\}$ for all $p,q\in\bd X_i$, because any two distinct points with $\ang(p,q)<\pi$ are joined by a nondegenerate geodesic segment in $\tits X_i$. Applying \cref{subsec:missing_dist} to $(H,\mu)$ acting on $X_i$ with positive drift, any minimal nonempty closed $H$-invariant subset $M\subset S$ has constancy angle $\theta_M\in[\pi/2,\pi]$ attained as a Tits angle (\cref{lem:constancy}(1)), so $\theta_M=\pi>\pi/2$, while $R\subset\{0,\pi\}\ne[0,\pi]$. Thus \cref{prop:missing_dist}(2) gives $\Ftwo\le H$.
+
+Assume now that $Z_0=(\bd X_i,\ang)$ is a thick metric spherical building modelled on $(\Sigma_0,W)$ without round sphere factor (dimension $d=\dim Z_0\ge0$, $N=d+1$). Every isometry of $X_i$ induces an automorphism of the metric and combinatorial building $Z_0$ \cite[Proposition 3.7.1 and Corollary 3.7.4]{KL97}, hence an isometry of the Coxeter simplex $\Delta$, which has finite isometry group. Let $\Gamma_0'\trianglelefteq\Gamma_0$ be the normal finite-index subgroup acting trivially on $\Delta$, and put $H_0=H\cap\Gamma_0'$ (finitely generated, normal of finite index $q=[H:H_0]$ in $H$). Let $\tau_1=\inf\{n\ge1:w_n\in H_0\}$ be the first-return time of the walk $(H,\mu)$ to $H_0$, with hitting distribution $\mu_0$ on $H_0$. Because $H/H_0$ is a finite group and $\mu$ is symmetric and generates $H$, the projected walk on $H/H_0$ is symmetric and irreducible with uniform stationary distribution, so $\EE[\tau_1]=q<\infty$. Reversing first-return excursions shows that $\mu_0$ is symmetric, and decomposing any product of elements of $\operatorname{supp}\mu$ lying in $H_0$ at its visits to $H_0$ shows that $\operatorname{supp}\mu_0$ generates $H_0$. By Wald's identity,
+\[
+\sum_{h\in H_0}\mu_0(h)\,d_{X_i}(o_i,ho_i)\le\EE\Bigl[\sum_{t=1}^{\tau_1}d_{X_i}(o_i,g_t o_i)\Bigr]=q\,\EE[d_{X_i}(o_i,g_1 o_i)]<\infty,
+\]
+so $\mu_0$ has finite first moment on $X_i$. Letting $\tau_m$ be the $m$-th return time to $H_0$, the strong law of large numbers gives $\tau_m/m\to q$ almost surely, so the drift of $(H_0,\mu_0)$ on $X_i$ is
+\[
+\ell_0=\lim_{m\to\infty}\frac{d_{X_i}(o_i,w_{\tau_m}o_i)}{m}=\lim_{m\to\infty}\frac{d_{X_i}(o_i,w_{\tau_m}o_i)}{\tau_m}\cdot\frac{\tau_m}{m}=q\ell_i>0.
+\]
+
+We now show by induction on $j=0,1,\dots,d$ that either $H_0$ contains $\Ftwo$, or there exist:
+\begin{itemize}
+\item a conjugate $H_j=\gamma_j H_0\gamma_j^{-1}\le\Gamma_0'$ (with pushed-forward measure $\mu_j=\gamma_j\mu_0\gamma_j^{-1}$),
+\item an isometrically embedded $j$-flat $F_j:\RR^j\to X_i$ whose coordinate endpoints $(\eta_a,\eta_a')\in Z_0$ ($1\le a\le j$) are all fixed by $H_j$,
+\item distinct vertices $u_1,\dots,u_j$ of $\Delta$ (with Gram--Schmidt vectors $v_1,\dots,v_j\in\Sigma_0$ as in \cref{lem:gram_schmidt_type}) such that the iterated parallel set $P_j=\bigcap_{a=1}^j P(\eta_a,\eta_a')\subset X_i$ splits isometrically as $\RR^j\times W_j$ (with $W_j$ proper), $H_j$ stabilizes $P_j$ and acts on $W_j$ with drift $\ell_0>0$, and
+\[
+Z_j:=(\bd W_j,\ang)=\bigcap_{a=1}^j\operatorname{Link}_{Z_0}(\eta_a,\eta_a')
+\]
+is a thick metric spherical building modelled on $(E_j,W_j^{\mathrm{Cox}})$ without round sphere factor (where $E_j=\{x\in\Sigma_0:\langle x,v_a\rangle=0\text{ for }1\le a\le j\}$ and $W_j^{\mathrm{Cox}}=\operatorname{Stab}_W(v_1,\dots,v_j)$), whose atlas consists of the restrictions to $E_j$ of charts $\iota\in\mathcal{A}$ sending $(v_a,-v_a)\mapsto(\eta_a,\eta_a')$ for $1\le a\le j$, on which $H_j$ acts type-preservingly, and such that the coordinate sphere $\tits F_j$ satisfies the type condition of \cref{lem:gram_schmidt_type} for $v_1,\dots,v_j$.
+\end{itemize}
+
+For $j=0$, take $H_0$, $P_0=W_0=X_i$, and $Z_0=(\bd X_i,\ang)$ (the flat $F_0$ is a single basepoint).
+
+Assume the inductive data are given at stage $j$. Apply \cref{subsec:missing_dist} to $(H_j,\mu_j)$ acting on the proper $\mathrm{CAT}(0)$ space $W_j$ with drift $\ell_0>0$, obtaining hitting measure $\nu_j$ on $S_j=\operatorname{supp}\nu_j\subset\bd W_j$. Choose a minimal nonempty closed $H_j$-invariant subset $M\subset S_j$, and let $\theta_M\in[\pi/2,\pi]$ be its constancy angle (\cref{lem:constancy}).
+
+\emph{Case 1: $\theta_M>\pi/2$.}
+By (SB-top), the type map $\theta_{Z_j}:\bd W_j\to\Delta_j$ is continuous for the cone topology. Since $H_j$ acts type-preservingly on $Z_j$, $\theta_{Z_j}$ is constant on $H_j$-orbits, hence constant on $M$ (say equal to $s_0\in\Delta_j$). By ergodicity of $H_j$ on $(S_j,\nu_j)$ and continuity of $\theta_{Z_j}$, $\theta_{Z_j}$ is also constant on $S_j$ (say equal to $s_1\in\Delta_j$). By (SB-fin), the set $\{\ang(p,q):p,q\in Z_j,\ \theta_{Z_j}(p)=s_1,\ \theta_{Z_j}(q)=s_0\}$ is finite, so the distance set $R\subset[\pi-\theta_M,\theta_M]$ of \cref{prop:missing_dist} is finite. Since $\theta_M>\pi/2$, $R\ne[\pi-\theta_M,\theta_M]$, and \cref{prop:missing_dist}(2) gives $\Ftwo\le H_j\cong H_0\le H$.
+
+Note that if $j=d$ (so $\dim Z_d=0$), every angle in $Z_d$ lies in $\{0,\pi\}$, so $\theta_M=\pi>\pi/2$ and Case~1 must occur, terminating the induction.
+
+\emph{Case 2: $\theta_M=\pi/2$ (hence $j<d$ and $\dim Z_j\ge1$).}
+By \cref{lem:constancy}(2), $\ang(p,q)\le\pi/2$ for all $p,q\in M$ (since $\{p\in M:\ang(\xi,p)\le\pi/2\}=M$ for $\nu_j$-a.e.\ $\xi\in S_j$, and by lower semicontinuity $\ang(p,q)\le\pi/2$ on $S_j\times M\supset M\times M$). Thus $M$ has Tits diameter at most $\pi/2$. Put $C=\bigcap_{p\in M}\bar B_{Z_j}(p,\pi/2)\subset Z_j$. Each closed ball of radius $\pi/2$ in a $\mathrm{CAT}(1)$ space is closed and $\pi$-convex, so $C$ is a closed $\pi$-convex $H_j$-invariant subset of $Z_j$ containing $M$; equipped with the induced metric, $C$ is a complete $\mathrm{CAT}(1)$ space of dimension at most $\dim Z_j<\infty$ and radius at most $\pi/2$ (centered at any $p\in M$). By \cite[Proposition 1.4]{BL05}, $C$ has a circumcenter $c\in C\subset Z_j$ fixed by $\Is(C)$, hence fixed by $H_j$. Let $\tau$ be the open simplex of $Z_j$ containing $c$. Since $H_j$ preserves types in $Z_j$, it fixes $\overline{\tau}$ pointwise. Pick a vertex $v\in\overline{\tau}\subset Z_j=(\bd W_j,\ang)$. Its type in $\Delta_j$ is a vertex $v_{j+1}\in\Delta_j\subset E_j$, which is the Gram--Schmidt vector associated to a new vertex $u_{j+1}$ of $\Delta$ distinct from $u_1,\dots,u_j$.
+
+Choose a basepoint $x_0=(0,w_0)\in P_j=\RR^j\times W_j$ and let $r_0(t)=(0,w(t))\in P_j$ ($t\ge0$) be the geodesic ray in $W_j$ from $x_0$ to $v$. Viewing $r_0$ as a ray $R_0$ in $X'=\RR^m\times X_1\times\dots\times X_k$ with constant coordinates in the other factors, $H_j\le\Gamma_0'$ fixes $v\in\bd X_i\subset\bd X'$. Apply \cref{lem:stabilize} to $H_j\le\Gamma_0'$ acting on $X'$ and the ray $R_0$. Since $\Gamma_0'$ preserves the splitting of $X'$, we obtain $\gamma\in\Gamma_0'$, a sequence $(g_n)$ in $\Gamma_0'$, and $t_n\to\infty$ such that $g_n h g_n^{-1}=\gamma h\gamma^{-1}$ for all $h\in H_j$ and $n\ge1$, and $g_n r_0(t_n+\cdot)$ converges locally uniformly on $\RR$ to a geodesic line $\tilde\sigma_{j+1}:\RR\to X_i$. Set $H_{j+1}=\gamma H_j\gamma^{-1}\le\Gamma_0'$.
+
+Because $r_0(t_n)\in P_j=\RR^j\times W_j$, for every $n$ the half-$(j+1)$-flat
+\[
+\Phi_n:\RR^j\times[-t_n,\infty)\longrightarrow X_i,\qquad (s_1,\dots,s_j,t)\longmapsto g_n\bigl((s_1,\dots,s_j),\,w(t_n+t)\bigr)
+\]
+is an isometric embedding with $\Phi_n(0,\dots,0)=g_n r_0(t_n)$ staying in a fixed bounded ball of $X_i$. Passing to a subsequence, $\Phi_n$ converges locally uniformly on $\RR^{j+1}$ to an isometrically embedded $(j+1)$-flat $F_{j+1}:\RR^{j+1}\to X_i$. Let $(\tilde\eta_1,\tilde\eta_1'),\dots,(\tilde\eta_{j+1},\tilde\eta_{j+1}')$ be the coordinate endpoints of $F_{j+1}$.
+
+For each $1\le a\le j$, the coordinate line $s\mapsto \Phi_n(s e_a,0)$ has endpoints $g_n\eta_a,g_n\eta_a'$ and converges locally uniformly to $s\mapsto F_{j+1}(s e_a)$, so $g_n\eta_a\to\tilde\eta_a$ and $g_n\eta_a'\to\tilde\eta_a'$ in the cone topology; since $H_{j+1}=g_n H_j g_n^{-1}$ fixes $g_n\eta_a,g_n\eta_a'$ for every $n$, $H_{j+1}$ fixes $\tilde\eta_a,\tilde\eta_a'$. For $a=j+1$, \cref{lem:stabilize}(3) shows that $H_{j+1}$ fixes $\tilde\eta_{j+1}$ and $\tilde\eta_{j+1}'$.
+
+Now set $P_{j+1}=\bigcap_{a=1}^{j+1}P(\tilde\eta_a,\tilde\eta_a')\subset X_i$. Inductively, suppose $P_{\mathrm{old}}=\bigcap_{b=1}^{a-1}P(\tilde\eta_b,\tilde\eta_b')\cong\RR^{a-1}\times W_{\mathrm{old}}$ contains $F_{j+1}$. By orthogonality in $F_{j+1}$, the coordinate line for $(\tilde\eta_a,\tilde\eta_a')$ has constant $\RR^{a-1}$-coordinate, so every line in $P_{\mathrm{old}}$ with endpoints $\tilde\eta_a,\tilde\eta_a'$ has constant $\RR^{a-1}$-coordinate; because a closed convex subset containing a point and an ideal endpoint contains the ray between them, we have $P_{\mathrm{old}}\cap P(\tilde\eta_a,\tilde\eta_a')=\RR^{a-1}\times P_{W_{\mathrm{old}}}(\tilde\eta_a,\tilde\eta_a')$. Iterated application of \cite[Theorem II.2.14]{BH99} (and \cite[Lemma 2.8]{CM15} inside each transverse factor) therefore yields an isometric splitting $P_{j+1}\cong\RR^{j+1}\times W_{j+1}$ with $W_{j+1}$ closed and convex in $X_i$ (hence proper), stabilized by $H_{j+1}$ with product action $(t_1,\dots,t_{j+1},w)\mapsto (t_1+\beta_{\tilde\eta_1}(h),\dots,t_{j+1}+\beta_{\tilde\eta_{j+1}}(h),h\cdot w)$. As in \cref{lem:stabilize}(4), each Busemann homomorphism $\beta_{\tilde\eta_a}$ has zero linear drift for the symmetric finite-first-moment measure $\mu_{j+1}$, so $H_{j+1}$ acts on $W_{j+1}$ with the same drift $\ell_0>0$ as on $X_i$.
+
+By \cite[Lemma 2.8]{CM15} applied to each factor $P(\tilde\eta_a,\tilde\eta_a')$, we have
+\[
+(\bd W_{j+1},\ang)=\bigcap_{a=1}^{j+1}\operatorname{Link}_{Z_0}(\tilde\eta_a,\tilde\eta_a').
+\]
+To check the type condition of \cref{lem:gram_schmidt_type} on $\tits F_{j+1}$, take any unit vector $u=(c_1,\dots,c_{j+1})\in S^j$ with $c_a\ge0$ for all $1\le a\le j+1$. The ray $t\mapsto\Phi_n(t u)$ ($t\ge0$) has endpoint $g_n(\xi_u)$ (where $\xi_u$ is the endpoint of $t\mapsto((tc_1,\dots,tc_j),w(t c_{j+1}))$ in the positive orthant spanned by $\eta_1,\dots,\eta_j,v$) and converges locally uniformly to $t\mapsto F_{j+1}(t u)$ with endpoint $\tilde\xi_u\in\tits F_{j+1}$. Hence $g_n(\xi_u)\to\tilde\xi_u$ in the cone topology. Because $g_n\in\Gamma_0'$ preserves $\theta_{Z_0}$ and $\theta_{Z_0}$ is continuous for the cone topology (SB-top), we obtain $\theta_{Z_0}(\tilde\xi_u)=\theta_{Z_0}(\xi_u)$. Identifying $p_k(\varepsilon)$ ($1\le k\le j+1$, $0<\varepsilon_k\ll\dots\ll\varepsilon_2\ll1$) with its coordinate vector $u$ in the orthonormal frame $v_1,\dots,v_{j+1}$ (which has all coordinates nonnegative), $\xi_u$ lies in the positive orthant of a chart $\iota\in\mathcal{A}$ sending $(v_a,-v_a)\mapsto(\eta_a,\eta_a')$ for $1\le a\le j$ and $v_{j+1}\mapsto v$, so $\theta_{Z_0}(\xi_u)=\theta_{\Sigma_0}(p_k(\varepsilon))$. Thus $\theta_{Z_0}(\tilde p_k(\varepsilon))=\theta_{\Sigma_0}(p_k(\varepsilon))$ for all $1\le k\le j+1$ and all sufficiently small $0<\varepsilon_k\ll\dots\ll\varepsilon_2\ll1$.
+
+By \cref{lem:gram_schmidt_type} and \cref{lem:equator_building}, $Z_{j+1}=(\bd W_{j+1},\ang)$ is a thick metric spherical building modelled on $(E_{j+1},W_{j+1}^{\mathrm{Cox}})$ without round sphere factor, and since $H_{j+1}\le\Gamma_0'$ acts type-preservingly on $Z_0$ and fixes $\tilde\eta_a,\tilde\eta_a'$ ($1\le a\le j+1$), \cref{lem:equator_building}(3) applied $j+1$ times shows that $H_{j+1}$ acts type-preservingly on $Z_{j+1}$. This completes the induction step and the proof.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{CLS26a}
+
+\bibitem[AB08]{AB08} P. Abramenko and K. S. Brown, \emph{Buildings. Theory and applications}, Graduate Texts in Mathematics 248, Springer, New York, 2008.
+
+\bibitem[AB98]{AB98} S. Adams and W. Ballmann, \emph{Amenable isometry groups of Hadamard spaces}, Math. Ann. \textbf{312} (1998), 183--195.
+
+\bibitem[BL05]{BL05} A. Balser and A. Lytchak, \emph{Centers of convex subsets of buildings}, Ann. Global Anal. Geom. \textbf{28} (2005), 201--209, arXiv:math/0410440.
+
+\bibitem[BH99]{BH99} M. R. Bridson and A. Haefliger, \emph{Metric spaces of non-positive curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem[Cap09]{Cap09} P.-E. Caprace, \emph{Amenable groups and Hadamard spaces with a totally disconnected isometry group}, Comment. Math. Helv. \textbf{84} (2009), 437--455, arXiv:0705.1980.
+
+\bibitem[CM09]{CM09} P.-E. Caprace and N. Monod, \emph{Isometry groups of non-positively curved spaces: structure theory}, J. Topol. \textbf{2} (2009), 661--700, arXiv:0809.0457.
+
+\bibitem[CM13]{CM13} P.-E. Caprace and N. Monod, \emph{Fixed points and amenability in non-positive curvature}, Math. Ann. \textbf{356} (2013), 1303--1337, arXiv:1203.1058.
+
+\bibitem[CM15]{CM15} P.-E. Caprace and N. Monod, \emph{An indiscrete Bieberbach theorem: from amenable CAT(0) groups to Tits buildings}, J. \'Ec. polytech. Math. \textbf{2} (2015), 333--383, arXiv:1502.04583.
+
+\bibitem[CLS26a]{CLS26a} N. Cavallucci, A. Lytchak and S. Stadler, \emph{Rank rigidity for Hadamard spaces}, preprint, arXiv:2612.31289v1, 2026.
+
+\bibitem[CLS26b]{CLS26b} N. Cavallucci, A. Lytchak and S. Stadler, \emph{Rank rigidity at infinity}, preprint, arXiv:2612.35211v1, 2026.
+
+\bibitem[Kai03]{Kai03} V. A. Kaimanovich, \emph{Double ergodicity of the Poisson boundary and applications to bounded cohomology}, Geom. Funct. Anal. \textbf{13} (2003), 852--861.
+
+\bibitem[KM99]{KM99} A. Karlsson and G. A. Margulis, \emph{A multiplicative ergodic theorem and nonpositively curved spaces}, Comm. Math. Phys. \textbf{208} (1999), 107--123.
+
+\bibitem[KL97]{KL97} B. Kleiner and B. Leeb, \emph{Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{86} (1997), 115--197.
+
+\bibitem[KL20]{KL20} B. Kleiner and U. Lang, \emph{Higher rank hyperbolicity}, Invent. Math. \textbf{221} (2020), 597--664, arXiv:1810.12994.
+
+\bibitem[Kle99]{Kle99} B. Kleiner, \emph{The local structure of length spaces with curvature bounded above}, Math. Z. \textbf{231} (1999), 409--456.
+
+\bibitem[Lee00]{Lee00} B. Leeb, \emph{A characterization of irreducible symmetric spaces and Euclidean buildings of higher rank by their asymptotic geometry}, Bonner Mathematische Schriften \textbf{326}, Universit\"at Bonn, 2000.
+
+\bibitem[OP22]{OP22} D. Osajda and P. Przytycki, \emph{Tits alternative for 2-dimensional CAT(0) complexes}, Forum Math. Pi \textbf{10} (2022), Paper No. e25, arXiv:2110.01845.
+
+\bibitem[PS09]{PS09} P. Papasoglu and E. Swenson, \emph{Boundaries and JSJ decompositions of CAT(0)-groups}, Geom. Funct. Anal. \textbf{19} (2009), 558--590, arXiv:math/0701618.
+
+\bibitem[SW05]{SW05} M. Sageev and D. T. Wise, \emph{The Tits alternative for CAT(0) cubical complexes}, Bull. London Math. Soc. \textbf{37} (2005), 706--710, arXiv:math/0405022.
+
+\bibitem[Sta22]{Sta22} S. Stadler, \emph{Rank rigidity for CAT(0) spaces without 3-flats}, preprint, arXiv:2212.07100v1, 2022.
+
+\bibitem[Tit72]{Tit72} J. Tits, \emph{Free subgroups in linear groups}, J. Algebra \textbf{20} (1972), 250--270.
+
+\bibitem[WTA26]{WTA26} D. Goel, \emph{The weak Tits alternative for CAT(0) groups}, preprint, \href{https://doi.org/10.5281/zenodo.25537970}{doi:10.5281/zenodo.25537970} (all versions \href{https://doi.org/10.5281/zenodo.25537969}{doi:10.5281/zenodo.25537969}) \textperiodcentered{} \href{https://mathpreprints.org/TNMLC.MDGSW}{mathpreprints.org/TNMLC.MDGSW} \textperiodcentered{} \href{https://github.com/david44hello/paper_weak-tits-alternative-cat0-groups/tree/v1}{GitHub v1}, 2026.
+
+\end{thebibliography}
+\end{document}
