@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-26 07:25:28 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: e79d15b4a686e08f30966afff85c25379cc79de6287ca7fad35163de81c10f61
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-26 07:25:21 UTC (signed by DigiCert, serial 0xD5C82D56FE9FD29BC40269F231C2DEEE; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-26 07:25 UTC (3 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981662 at 2026-12-26 08:00:02 UTC (block hash 000000000000000000009208a3688df15f8074db6760fbec286b274f8268101f; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 e79d15b4a686e08f30966afff85c25379cc79de6287ca7fad35163de81c10f61) at 2026-12-26 07:25:21 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): subgroups_cat0_groups_tits_alternative_v2.pdf.tsr certifies subgroups_cat0_groups_tits_alternative_v2.pdf (SHA-256 11c47400a00ed3b9daab78558d9f8432ba321c31a0e19a95740cd777f9ea746e) at 2026-12-26 07:25:21 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 e79d15b4a686e08f30966afff85c25379cc79de6287ca7fad35163de81c10f61) — Pending Bitcoin confirmation — submitted 2026-12-26 07:25 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): subgroups_cat0_groups_tits_alternative_v2.pdf.ots certifies subgroups_cat0_groups_tits_alternative_v2.pdf (SHA-256 11c47400a00ed3b9daab78558d9f8432ba321c31a0e19a95740cd777f9ea746e) — Pending Bitcoin confirmation — submitted 2026-12-26 07:25 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 e79d15b4a686e08f30966afff85c25379cc79de6287ca7fad35163de81c10f61) — Confirmed in Bitcoin block #981662 at 2026-12-26 08:00:02 UTC (block 000000000000000000009208a3688df15f8074db6760fbec286b274f8268101f).
+- OpenTimestamps (.ots): subgroups_cat0_groups_tits_alternative_v2.pdf.ots certifies subgroups_cat0_groups_tits_alternative_v2.pdf (SHA-256 11c47400a00ed3b9daab78558d9f8432ba321c31a0e19a95740cd777f9ea746e) — Confirmed in Bitcoin block #981662 at 2026-12-26 08:00:02 UTC (block 000000000000000000009208a3688df15f8074db6760fbec286b274f8268101f).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
