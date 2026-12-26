@@ -2,24 +2,20 @@ version: v0.4
 project:
   name: Subgroups of CAT(0) groups and the Tits alternative
   description: >-
-    Lean 4.35.0 formalization of both main theorems from "Subgroups of CAT(0) groups and
-    the Tits alternative" by Dave Goel (December 22, 2026; doi:10.5281/zenodo.25542041):
-    Theorem 1.1 / Theorem 2.1 (SubgroupsCAT0Tits.theorem_2_1: every subgroup of a geometric
-    CAT(0) group in flat rank at most 2 is virtually abelian or contains F_2, given cited
-    published classical inputs and the short metric-current/boundary interface steps
-    itemized below) and Theorem 1.2 / Theorem 3.1
+    Partial Lean 4.35.0 formalization of "Subgroups of CAT(0) groups and the Tits
+    alternative" by Dave Goel (v1: December 22, 2026, doi:10.5281/zenodo.25542041; v2:
+    December 26, 2026, doi:10.5281/zenodo.25649034), superseding the broader tag v1.01
+    description. Usable conditional Lean 4 proofs currently cover Theorem 1.2 / Theorem 3.1
     (SubgroupsCAT0Tits.theorem_3_1_part1, given cited published classical inputs and the
-    short interface steps itemized below, and SubgroupsCAT0Tits.theorem_3_1_part2, which
-    additionally takes rank rigidity at infinity wta26_rank_rigidity from [WTA26]/[CLS26a,b]
-    as an explicit hypothesis).
-    Short cited-literature consequences and metric-current / boundary interface steps are
-    openly packaged in the explicit input structures (KleinerRankOneInput, the
-    no-embedded-circle clause of topology_dim_theory, the Poisson-boundary factor map and
-    shift compatibility in rw_inputs, the metric-current interface clauses (1), (2), (4),
-    and (7) of kl20_currents, and the chamber/Weyl interface fields of
-    SphericalBuildingEquatorInputs). All proofs use zero sorrys and depend only on Lean's
-    three standard axioms (propext, Classical.choice, Quot.sound), with cited external
-    results passed explicitly as theorem parameters.
+    short boundary/building/random-walk interface steps itemized in README.md, and
+    SubgroupsCAT0Tits.theorem_3_1_part2, which additionally takes rank rigidity at infinity
+    wta26_rank_rigidity from [WTA26]/[CLS26a,b] as an explicit hypothesis). Theorem 1.1 /
+    Theorem 2.1 (SubgroupsCAT0Tits.theorem_2_1) is compared in RegistryChallenge.lean but
+    does NOT currently have usable formal coverage because clause (4) of its input record
+    RankTwoPublishedInputs.kl20_currents (Defs.lean lines 1448-1456) is unsatisfiable (no
+    instance exists at k = 0 on a one-point space). All three declarations use zero sorrys
+    and depend only on Lean's three standard axioms (propext, Classical.choice, Quot.sound),
+    with cited external results and interface steps passed explicitly as theorem parameters.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -34,9 +30,11 @@ sources:
   location: https://doi.org/10.5281/zenodo.25542041
   relationship: formalizes
   note: >-
-    Preprint, version 1 (December 22, 2026). Formalizes and compares both main theorems:
-    Theorem 1.1 / Theorem 2.1 (theorem_2_1) and Theorem 1.2 / Theorem 3.1
-    (theorem_3_1_part1 and theorem_3_1_part2) in comparator.json.
+    Preprint, version 1 (December 22, 2026; v2 doi:10.5281/zenodo.25649034). Partial
+    formalization: usable conditional coverage for Theorem 1.2 / Theorem 3.1
+    (theorem_3_1_part1 and theorem_3_1_part2). Theorem 1.1 / Theorem 2.1 (theorem_2_1) is
+    compared in comparator.json but currently has no usable coverage because clause (4) of
+    RankTwoPublishedInputs.kl20_currents has no instance.
 - title: "Metric Spaces of Non-Positive Curvature"
   authors: [Martin R. Bridson, André Haefliger]
   id: 10.1007/978-3-662-12494-9
@@ -107,33 +105,36 @@ artifacts:
 summary:
   title: Subgroups of CAT(0) groups and the Tits alternative
   abstract: >-
-    Machine-checked Lean 4 formalization of both main theorems of Dave Goel's preprint
-    "Subgroups of CAT(0) groups and the Tits alternative" (v1, December 22, 2026):
-    Theorem 1.1 / Theorem 2.1 (strong Tits alternative for all subgroups of geometric
-    CAT(0) groups in flat rank at most 2) and Theorem 1.2 / Theorem 3.1 (higher-rank
-    strong Tits alternative for subgroups with positive drift on rank-1 or thick spherical
-    building factors in Part 1, and full factor dichotomy in Part 2 given
-    wta26_rank_rigidity). The library proves in Lean the random-walk hitting properties
-    (R1)-(R2) and double ergodicity of the hitting distribution (from the supplied
-    Poisson-boundary factor map), pi-convergence, constancy lemma, missing-distance
-    ping-pong criterion, equator building and Gram-Schmidt type tracking, parallel-set
-    stabilization and first-return drift, rank-2 boundary minimality and arc extraction,
-    separation and periodic half-plane branch-point finiteness, doubling dimension bound,
-    flat-sector property, filling-density steps, and non-accumulation, with zero sorrys and
-    only Lean's three standard axioms, given explicit typed parameters for cited literature
-    and short metric-current/boundary interface steps documented in README.md.
+    Partial machine-checked Lean 4 formalization of Dave Goel's preprint "Subgroups of
+    CAT(0) groups and the Tits alternative" (v1, December 22, 2026; v2, December 26, 2026):
+    usable conditional coverage holds for Theorem 1.2 / Theorem 3.1 (higher-rank strong
+    Tits alternative for subgroups with positive drift on rank-1 or thick spherical building
+    factors in Part 1, and full factor dichotomy in Part 2 given wta26_rank_rigidity).
+    Theorem 1.1 / Theorem 2.1 (theorem_2_1) is compared in comparator.json but does not
+    currently have usable formal coverage because clause (4) of
+    RankTwoPublishedInputs.kl20_currents (Defs.lean lines 1448-1456) is unsatisfiable. The
+    higher-rank proofs establish in Lean the random-walk hitting properties (R1)-(R2) and
+    double ergodicity of the hitting distribution (from the supplied Poisson-boundary factor
+    map), pi-convergence, constancy lemma, missing-distance ping-pong criterion, equator
+    building and Gram-Schmidt type tracking, and parallel-set stabilization and first-return
+    drift, with zero sorrys and only Lean's three standard axioms, given explicit typed
+    parameters for cited literature and short boundary/building/random-walk interface steps
+    documented in README.md.
 status:
-  completeness: complete
+  completeness: partial
   scope: >-
-    All three compared theorem declarations (SubgroupsCAT0Tits.theorem_2_1,
-    SubgroupsCAT0Tits.theorem_3_1_part1, and SubgroupsCAT0Tits.theorem_3_1_part2) cover
-    both main theorems (Theorem 1.1 / 2.1 and Theorem 1.2 / 3.1) with zero sorrys and
-    cited external theorems plus short metric-current/boundary interface steps passed
-    explicitly as theorem parameters (openly itemizing KleinerRankOneInput,
-    topology_dim_theory, rw_inputs Poisson-boundary factor map, kl20_currents clauses
-    (1)/(2)/(4)/(7), SphericalBuildingEquatorInputs.lunule_lemma and weyl_theory_full, and
-    wta26_rank_rigidity from [WTA26] in theorem_3_1_part2). See CLAIM_MAP.tsv and
-    README.md for exact coverage.
+    Partial coverage (superseding the tag v1.01 description and older comments in frozen
+    .lean files). Two of the three compared declarations (SubgroupsCAT0Tits.theorem_3_1_part1
+    and SubgroupsCAT0Tits.theorem_3_1_part2) provide usable conditional coverage of
+    Theorem 3.1(1) and Theorem 1.2 / Theorem 3.1(2) with zero sorrys and explicit typed
+    theorem parameters (openly itemizing KleinerRankOneInput, rw_inputs Poisson-boundary
+    factor map, SphericalBuildingEquatorInputs.lunule_lemma, weyl_theory_full,
+    opposite-residue length/thickness applications, and in theorem_3_1_part2
+    HigherRankPart2Inputs.kesten_pos_drift and wta26_rank_rigidity from [WTA26]). The third compared declaration
+    (SubgroupsCAT0Tits.theorem_2_1, targeting Theorem 1.1 / Theorem 2.1) does NOT currently
+    have usable formal coverage because clause (4) of RankTwoPublishedInputs.kl20_currents
+    (Defs.lean lines 1448-1456) has no instance (k = 0 point-current pushforward
+    contradiction). See CLAIM_MAP.tsv and README.md for the current authoritative account.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -144,50 +145,56 @@ automation:
     tool_setup: "Written with the help of AI."
 fidelity:
   divergences: >-
-    No custom Lean axioms are declared; all cited external theorems are passed as explicit
-    theorem parameters in SubgroupsCAT0Tits/Defs.lean. All three compared theorem
-    declarations (SubgroupsCAT0Tits.theorem_2_1, SubgroupsCAT0Tits.theorem_3_1_part1, and
-    SubgroupsCAT0Tits.theorem_3_1_part2) formalize both main theorems of version 1 of the
-    paper:
-    (a) theorem_2_1 (Theorem 1.1 / Theorem 2.1) depends on RankTwoPublishedInputs
-    ([AB98]/[Cap09], [Kes59], [BH99], [Kle99], [CM15], Kingman/[KM99]/[Kai03], [KL20],
-    [AK00], Hurewicz-Wallman/Brouwer). The flat sector property for 1-Lipschitz radial maps
-    with geodesic boundary line is proved directly in Lean from IsCAT0 X. Openly noted
-    short interface steps packaged in the parameters: KleinerRankOneInput, the
-    no-embedded-circle clause of topology_dim_theory, the equivariant Poisson-boundary
-    factor map and shift compatibility in rw_inputs, and the metric-current interface
-    clauses (1), (2), (4), and (7) of kl20_currents (supplying the minimizing-current
-    conclusion directly for the reflected-cone difference Q_of without embeddedness or
-    interior-disjointness hypotheses, boundary cancellation for radial distance-preserving
-    Lipschitz half-planes agreeing on the boundary line, absolute multiplicity one for the
-    ball-restricted reflected radial half-plane cone Q_s supported in spt(Q) cap closedBall o s
-    under the stated geometric boundary conditions, and the localized homotopy formula on
-    B_R(p) with stationary-boundary vanishing).
-    (b) theorem_3_1_part1 (Theorem 3.1(1)) depends on HigherRankPart1Inputs and
-    MinimalSplittingData ([CM09, Thm. 1.9]); openly noting KleinerRankOneInput, the
-    Poisson-boundary factor map in rw_inputs, the antipode-distance and vertex-stabilizer
-    clauses in SphericalBuildingWeylTheoryFull, and SphericalBuildingEquatorInputs.lunule_lemma
-    (chamber-level form of [CM15, Lem. 2.9 & 3.3] folding in the two-sentence
-    initial-segment step of Lemma 3.6(2)).
-    (c) theorem_3_1_part2 (Theorem 1.2 / Theorem 3.1(2)) additionally takes
-    HigherRankPart2Inputs.wta26_rank_rigidity ([WTA26, Lem. 4.1, Thm. 1.4 & Lem. 4.3],
-    building on [CLS26a, CLS26b]) as an explicit typed parameter, matching the paper's
-    explicit reliance on [WTA26] for the rank-rigidity identification of building factors.
+    No custom Lean axioms are declared; all cited external theorems and short interface
+    steps are passed as explicit theorem parameters in SubgroupsCAT0Tits/Defs.lean. Earlier
+    "zero own steps" comments in the frozen .lean files (Defs.lean lines 1191-1193,
+    1336-1337 and Paper/Statements.lean line 74) and the tag v1.01 README are superseded by
+    README.md on main. Coverage is PARTIAL:
+    (a) theorem_2_1 (Theorem 1.1 / Theorem 2.1) currently has NO usable formal coverage.
+    Clause (4) of RankTwoPublishedInputs.kl20_currents (Defs.lean lines 1448-1456;
+    RegistryChallenge.lean lines 509, 554-555, 713-716, 781-787) universally quantifies
+    over all dimensions k, proper spaces Y, and Lipschitz maps into R^2, which is refuted at
+    k = 0 by the unit point current on a singleton mapped to 0 in R^2 tested against
+    b(x) = 1 + ||x|| (every integral current on R^2 gives 0 while currentPushforward gives
+    1). Thus RankTwoPublishedInputs has no instance until the public types and dependent
+    proofs are repaired. This defect concerns formal coverage of theorem_2_1 only and does
+    not affect theorem_3_1_part1 or theorem_3_1_part2. RankTwoPublishedInputs also packages
+    the short interface steps noted in README.md (including KleinerRankOneInput,
+    topology_dim_theory, rw_inputs factor map, RankTwoPublishedInputs.kesten_pos_drift
+    (Defs.lean 1208-1215), and kl20_currents clauses (1), (2), (3) including the restricted
+    filling identity at Defs.lean 1410-1425 (clause (3) starts at 1403), (4), and (7)).
+    (b) theorem_3_1_part1 (Theorem 3.1(1), usable conditional coverage) depends on
+    HigherRankPart1Inputs and MinimalSplittingData ([CM09, Thm. 1.9]); openly noting
+    KleinerRankOneInput (Defs.lean 682-687), the Poisson-boundary factor map in rw_inputs
+    (positive drift is a premise of theorem_3_1_part1), the antipode-distance,
+    vertex-stabilizer, and opposite-residue length/thickness clauses in
+    SphericalBuildingWeylTheoryFull and half_apartment_thickness_join (Defs.lean 471-474,
+    502-509, 778-792), and SphericalBuildingEquatorInputs.lunule_lemma (Defs.lean 764-773,
+    chamber-level form of [CM15, Lem. 2.9 & 3.3] folding in the two-sentence initial-segment
+    step of Lemma 3.6(2)).
+    (c) theorem_3_1_part2 (Theorem 1.2 / Theorem 3.1(2), usable conditional coverage)
+    additionally takes HigherRankPart2Inputs.kesten_pos_drift (including the packaged drift
+    consequence at Defs.lean 880-891) and HigherRankPart2Inputs.wta26_rank_rigidity
+    ([WTA26, Lem. 4.1, Thm. 1.4 & Lem. 4.3], building on [CLS26a, CLS26b]) as explicit typed
+    parameters, matching the paper's explicit reliance on [WTA26] for the rank-rigidity
+    identification of building factors.
 review:
   status: machine-checked
   reviewers: []
   notes: >-
-    Pre-submission verification consisted of mechanical checking of all compared theorems
+    Pre-submission verification consisted of mechanical checking of all compared declarations
     against RegistryChallenge.lean using the Lean 4.35.0 kernel, nanoda, and lake comparator,
     together with PrintAxioms.lean (standard axioms only) and NonVacuity.lean consistency
-    witnesses.
+    witnesses; subsequent scope review identified the unsatisfiable clause (4) in
+    RankTwoPublishedInputs.kl20_currents, restricting usable coverage to theorem_3_1_part1
+    and theorem_3_1_part2.
 alignment:
   namespace: SubgroupsCAT0Tits
   statements:
-  - source: "Theorem 1.1 / Theorem 2.1: if Gamma acts properly discontinuously and cocompactly by isometries on a nonempty proper CAT(0) space X of flat rank at most 2, then every subgroup H <= Gamma is virtually abelian or contains F2."
+  - source: "Theorem 1.1 / Theorem 2.1 (NO usable formal coverage at present — RankTwoPublishedInputs.kl20_currents clause (4) has no instance at k = 0; see README.md): if Gamma acts properly discontinuously and cocompactly by isometries on a nonempty proper CAT(0) space X of flat rank at most 2, then every subgroup H <= Gamma is virtually abelian or contains F2."
     lean: SubgroupsCAT0Tits.theorem_2_1
     module: RegistryChallenge
-    status: proved
+    status: partial
   - source: "Theorem 3.1(1): for a geometric action Gamma -> X with minimal splitting X' = R^m x X_1 x ... x X_k and finite-index factor-preserving subgroup Gamma_0 <= Gamma, if a finitely generated subgroup H <= Gamma_0 admits a symmetric generating probability measure with finite first moment and positive linear drift on a factor X_i of flat rank <= 1 or whose Tits boundary is a thick spherical building without round sphere join factor, then H contains F2."
     lean: SubgroupsCAT0Tits.theorem_3_1_part1
     module: RegistryChallenge

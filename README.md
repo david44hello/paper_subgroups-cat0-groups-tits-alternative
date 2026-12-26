@@ -12,9 +12,13 @@ It is an open problem whether every subgroup of a CAT(0) group is virtually abel
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_subgroups-cat0-groups-tits-alternative/tree/v1.01/lean (also available on [main](https://github.com/david44hello/paper_subgroups-cat0-groups-tits-alternative/tree/main/lean)). The three checked statements cover both main theorems, 1.1 (restated as 2.1) and 1.2 (restated as 3.1(2)), as well as Theorem 3.1(1). Cited results and short steps concerning metric currents, boundaries and buildings are passed as theorem parameters. These [assumptions](lean/README.md#what-is-assumed) are not proved in Lean. Theorem 1.2 relies in part on preprints. All three proofs passed `lake comparator` with `nanoda` 0.4.32. They use only Lean's three standard axioms and contain no `sorry` or custom axioms.
+Lean 4 source: https://github.com/david44hello/paper_subgroups-cat0-groups-tits-alternative/tree/main/lean (earlier snapshot at tag [`v1.01`](https://github.com/david44hello/paper_subgroups-cat0-groups-tits-alternative/tree/v1.01/lean); this `main` description and [`lean/README.md`](lean/README.md) supersede the broader wording at `v1.01`).
 
-Theorem numbers as in version 2 of the paper.
+**Partial formalization.** Of the three statements compared in `lean/RegistryChallenge.lean`, usable conditional Lean 4 coverage currently holds for **Theorem 1.2 (restated as Theorem 3.1(2))** and **Theorem 3.1(1)**. **Theorem 1.1 (restated as Theorem 2.1, `SubgroupsCAT0Tits.theorem_2_1`) does not currently have usable formal coverage:** one field of its input record (`RankTwoPublishedInputs.kl20_currents`, clause `(4)`) quantifies universally over all dimensions and proper metric spaces in a way that has no instance (at dimension `k = 0` on a one-point space mapped to `0 ∈ ℝ²`, every integral current on `ℝ²` vanishes on the unbounded test function `b(x) = 1 + ‖x‖`, while the raw pushforward evaluates to `1`). This defect affects only the Lean input specification of `theorem_2_1`; it is not a counterexample to the paper's theorem and does not affect `theorem_3_1_part1` or `theorem_3_1_part2`, which use separate input records.
+
+The two usable higher-rank theorems (`theorem_3_1_part1` and `theorem_3_1_part2`) are conditional on cited results and short steps of this paper's proof concerning boundaries, buildings, and random walks passed as explicit theorem parameters. These [assumptions](lean/README.md#what-is-assumed) are not proved in Lean. Theorem 1.2 (Theorem 3.1(2)) also relies in part on preprints (`[WTA26]`/`[CLS26a,b]`). All three compared declarations passed `lake comparator` with `nanoda` 0.4.32 using only Lean's three standard axioms and contain no `sorry` or custom axioms, with `theorem_2_1` vacuous until its input types are repaired.
+
+Theorem numbers as in version 2 of the paper (the Lean declarations were written against version 1 numbering, which matches version 2 for Theorems 1.1/2.1, 1.2/3.1(2), and 3.1(1)).
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_subgroups-cat0-groups-tits-alternative/
 
