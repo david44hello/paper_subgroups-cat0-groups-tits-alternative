@@ -1,0 +1,9 @@
+SubgroupsCAT0Tits — Lean 4 Formalization of
+"Subgroups of CAT(0) groups and the Tits alternative"
+Copyright (C) Dave Goel 2026--now.
+
+This product includes software developed under the Apache License, Version 2.0.
+Core CAT(0), amenability, visual boundary, thick spherical building, and Busemann-function
+foundations are adapted from the companion WeakTitsCAT0 and StrongTitsCAT0 formalizations
+(Apache-2.0, Dave Goel 2026); Ambrosio--Kirchheim metric integral current definitions are
+adapted from OAI.SharpIntegralFillings.Model (Apache-2.0).

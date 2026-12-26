@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SubgroupsCAT0Tits.theorem_2_1",
+    "SubgroupsCAT0Tits.theorem_3_1_part1",
+    "SubgroupsCAT0Tits.theorem_3_1_part2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
