@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-All main theorems of the paper are proved, given cited theorems from the literature and short metric-current / boundary interface steps (listed below; no custom Lean axioms).
+The Lean proofs of both main theorems assume cited results and short steps of this paper's own proof concerning metric currents, boundaries and buildings. The assumptions are listed below. There are no custom Lean axioms.
 
 | Check | What it tells the reader | Result |
 | --- | --- | --- |
