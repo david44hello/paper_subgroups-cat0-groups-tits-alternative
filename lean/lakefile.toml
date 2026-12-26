@@ -1,0 +1,25 @@
+# SubgroupsCAT0Tits Lean 4 library lakefile.
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+name = "subgroups_cat0_tits"
+version = "0.1.0"
+defaultTargets = ["SubgroupsCAT0Tits"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SubgroupsCAT0Tits"
+globs = ["SubgroupsCAT0Tits", "SubgroupsCAT0Tits.+"]
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"
